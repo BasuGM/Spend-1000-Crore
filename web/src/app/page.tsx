@@ -113,11 +113,31 @@ export default function HomePage() {
               <div className="footer-brand">
                 <span className="brand-mark" aria-hidden="true">
                   <svg viewBox="0 0 28 28" width="24" height="24" fill="none">
-                    <rect width="28" height="28" rx="8" fill="#0A0A0A" />
-                    <rect x="4.5" y="4.5" width="8.5" height="8.5" rx="2.5" fill="#56A9E0" />
-                    <rect x="15" y="4.5" width="8.5" height="8.5" rx="2.5" fill="#9966DD" />
-                    <rect x="4.5" y="15" width="8.5" height="8.5" rx="2.5" fill="#ED8065" />
-                    <rect x="15" y="15" width="8.5" height="8.5" rx="2.5" fill="#42B883" />
+                    <rect
+                      x="1"
+                      y="1"
+                      width="26"
+                      height="26"
+                      rx="7"
+                      fill="#F4BE42"
+                      stroke="#0A0A0A"
+                      strokeWidth="1.5"
+                    />
+                    <circle
+                      cx="14"
+                      cy="14"
+                      r="9.75"
+                      stroke="#0A0A0A"
+                      strokeWidth="1.1"
+                      strokeOpacity="0.22"
+                    />
+                    <path
+                      d="M9.6 9.1H18.4M9.6 12.3H18.4M10.5 9.1H13C15.1 9.1 16 10.4 16 12.1C16 13.8 14.9 15.2 12.7 15.2H10.4L16.8 20"
+                      stroke="#0A0A0A"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
                   </svg>
                 </span>
                 <span>

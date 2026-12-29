@@ -14,9 +14,11 @@ test-results/
 playwright-report/
 Phase-*-QA.zip
 Artwork-Batch-*-QA.zip
+Final-Artwork-Visual-QA.zip
 
 # Large external raw artwork archives
 spend-10000-crore-generated-clay-images.zip
+spend-10000-crore-artwork-batch-2.zip
 artwork-raw/gemini/
 
 # OS & editor files

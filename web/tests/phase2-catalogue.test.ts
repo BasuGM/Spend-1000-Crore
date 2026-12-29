@@ -13,7 +13,7 @@ import {
   products,
   remaining,
 } from "../src/helpers/game.ts";
-import { AVAILABLE_ASSET_PATHS, getAssetByPath } from "../src/lib/assets.ts";
+import { assetManifest, AVAILABLE_ASSET_PATHS, getAssetByPath } from "../src/lib/assets.ts";
 import { surpriseWithItem } from "../src/lib/session.ts";
 import { useGameStore } from "../src/store/gameStore.ts";
 
@@ -160,50 +160,79 @@ describe("Phase 2 — 60-Product Catalogue, Filtering, Hold Engine & Sources", (
     expect(remaining(useGameStore.getState().game)).toBeLessThan(START_INR);
   });
 
-  it("syncs AVAILABLE_ASSET_PATHS 1-to-1 with disk WebPs and validates Batch 1 coverage (38 unique products)", () => {
+  it("syncs AVAILABLE_ASSET_PATHS 1-to-1 with disk WebPs across all 74/74 manifest assets", () => {
     const publicDir = path.resolve(import.meta.dirname, "../public");
-    const productsDir = path.join(publicDir, "images/products");
-    const diskFiles = fs
-      .readdirSync(productsDir)
-      .filter((f) => f.endsWith(".webp"))
-      .sort();
-    const diskPaths = diskFiles.map((f) => `/images/products/${f}`);
+    const imagesDir = path.join(publicDir, "images");
+    const diskPaths: string[] = [];
 
-    // Derive expected coverage dynamically from approved public inventory
-    expect(Array.from(AVAILABLE_ASSET_PATHS).sort()).toEqual(diskPaths);
-
-    // Explicit Batch 1 inventory assertion: 10 existing + 28 new = 38 unique products
-    expect(AVAILABLE_ASSET_PATHS.size).toBe(38);
-
-    // Guard against unmapped alias or alternative duplicate filenames in production
-    for (const file of diskFiles) {
-      expect(file).not.toMatch(/-v2\.webp$/);
-      expect(file).not.toBe("luxury-wristwatch.webp");
-      expect(file).not.toBe("harley-davidson-motorcycle.webp");
+    for (const sub of ["products", "categories", "personalities", "hero"]) {
+      const dir = path.join(imagesDir, sub);
+      expect(fs.existsSync(dir), `missing public/images/${sub} directory`).toBe(true);
+      const files = fs
+        .readdirSync(dir)
+        .filter((f) => f.endsWith(".webp"))
+        .sort();
+      for (const file of files) {
+        expect(file).not.toMatch(/-v2\.webp$/);
+        expect(file).not.toBe("luxury-wristwatch.webp");
+        expect(file).not.toBe("harley-davidson-motorcycle.webp");
+        diskPaths.push(`/images/${sub}/${file}`);
+      }
     }
 
+    const sortedDisk = diskPaths.sort();
+    const sortedRegistry = Array.from(AVAILABLE_ASSET_PATHS).sort();
+    const sortedManifest = assetManifest.map((e) => e.path).sort();
+
+    // 1-to-1 sync across manifest, runtime registry, and public disk files
+    expect(sortedRegistry).toEqual(sortedManifest);
+    expect(sortedDisk).toEqual(sortedManifest);
+    expect(AVAILABLE_ASSET_PATHS.size).toBe(74);
+
+    // Confirm temporary placeholder component has been removed
+    expect(
+      fs.existsSync(
+        path.resolve(import.meta.dirname, "../src/components/PendingArtwork.tsx"),
+      ),
+    ).toBe(false);
+
+    const byKind: Record<string, number> = {};
     const byCategory: Record<string, number> = {};
+
     for (const relPath of AVAILABLE_ASSET_PATHS) {
       const entry = getAssetByPath(relPath);
       expect(entry, `manifest entry missing for ${relPath}`).toBeDefined();
-      const product = products.find((p) => p.image === relPath);
-      expect(product, `product binding missing for ${relPath}`).toBeDefined();
-      byCategory[product!.category] = (byCategory[product!.category] ?? 0) + 1;
+      byKind[entry!.kind] = (byKind[entry!.kind] ?? 0) + 1;
+
+      if (entry!.kind === "products") {
+        const product = products.find((p) => p.image === relPath);
+        expect(product, `product binding missing for ${relPath}`).toBeDefined();
+        byCategory[product!.category] = (byCategory[product!.category] ?? 0) + 1;
+      }
 
       const fullPath = path.join(publicDir, relPath.replace(/^\//, ""));
       const stat = fs.statSync(fullPath);
       expect(stat.size, `${relPath} should be non-empty`).toBeGreaterThan(5000);
+      const maxBudget = entry!.kind === "products" ? 160_000 : 450_000;
       expect(
         stat.size,
-        `${relPath} (${(stat.size / 1024).toFixed(1)} KB) exceeded 160 KB budget`,
-      ).toBeLessThanOrEqual(160_000);
+        `${relPath} (${(stat.size / 1024).toFixed(1)} KB) exceeded ${Math.round(maxBudget / 1024)} KB budget`,
+      ).toBeLessThanOrEqual(maxBudget);
     }
+
+    expect(byKind).toEqual({
+      products: 60,
+      categories: 5,
+      personalities: 8,
+      hero: 1,
+    });
 
     expect(byCategory).toEqual({
       everyday: 12,
       luxury: 14,
-      "real-estate": 10,
-      infrastructure: 2,
+      "real-estate": 12,
+      businesses: 10,
+      infrastructure: 12,
     });
   });
 });

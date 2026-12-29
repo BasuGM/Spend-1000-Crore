@@ -33,10 +33,10 @@ DEFAULT_CONFIG = Path(__file__).resolve().parent / "artwork-batch-config.json"
 DEFAULT_RAW_OUT = ROOT_DIR / "artwork-raw"
 
 MASTER_SCALE_BY_KIND = {
-    "products": 1.5,       # 800x600 -> 1200x900 transparent PNG master
-    "categories": 1.25,    # 1200x900 -> 1500x1125 master
-    "personalities": 1.25, # 1200x900 -> 1500x1125 master
-    "hero": 1.25,          # 1600x1200 -> 2000x1500 master
+    "products": 1.5,       # 800x600 -> up to 1200x900 transparent PNG master (capped at src size)
+    "categories": 1.25,    # 1200x900 -> capped at src size (single-pass Lanczos if src < 1200)
+    "personalities": 1.25, # 1024x768 -> up to 1280x960 master (capped at src size)
+    "hero": 1.25,          # 1600x1200 -> capped at src size (single-pass Lanczos if src < 1600)
 }
 
 DEFAULT_PARAMS: dict[str, Any] = {
@@ -47,7 +47,8 @@ DEFAULT_PARAMS: dict[str, Any] = {
     "shadow_lum": 162.0,      # Absorb smooth neutral floor shadow down to dark contact core
     "shadow_sat": 9,          # Max RGB spread for neutral grey shadow (warm clay is >=13)
     "shadow_warm_max": 9,     # Max (R - B) warmth for neutral shadow (protects warm cream clay)
-    "shadow_grad_max": 7.0,   # Max local pixel gradient inside smooth shadow (halts at hard edges)
+    "shadow_grad_max": 7.0,   # Max local pixel gradient inside smooth shadow (calibrated at 2336px)
+    "auto_scale_grad": True,  # Scale gradient tolerance inversely for lower-res sources (1152px)
     "shadow_y_min": 0.36,     # Ground shadow envelope start (fraction of height)
     "shadow_exclude_boxes": [],  # Optional list of normalized [x0, y0, x1, y1] boxes protected from shadow flood
     "shadow_max_alpha": 135,  # Cap contact shadow alpha
@@ -56,10 +57,12 @@ DEFAULT_PARAMS: dict[str, Any] = {
     "hole_lum": 240.0,        # Min luminance for enclosed studio-white pockets
     "hole_sat": 7,            # Tight chroma to protect warm white walls/bodywork
     "hole_warm_max": 7,       # Max (R - B) for enclosed pockets
-    "hole_min_area": 8,       # Ignore micro-sparkles
-    "hole_max_area": 250000,  # Safety cap
-    "hole_box": None,         # Optional normalized [x0, y0, x1, y1] bounding region
-    "defringe_radius": 3,     # Boundary edge decontamination width (in native px)
+    "hole_min_area": 8,       # Ignore micro-sparkles (calibrated at 2336px, scaled quadratically)
+    "hole_max_area": 250000,  # Safety cap (calibrated at 2336px, scaled quadratically)
+    "hole_box": None,         # Optional single normalized [x0, y0, x1, y1] bounding region
+    "hole_boxes": None,       # Optional list of normalized [x0, y0, x1, y1] bounding regions
+    "defringe_radius": 3,     # Boundary edge decontamination width (calibrated at 2336px, scaled linearly)
+    "preserve_framing": False,# When True, keep exact native composition & negative space (e.g. Minimalist)
     "fill_ratio": 0.76,       # Target opaque foreground span relative to frame
     "max_vis_ratio": 0.84,    # Visible envelope cap (at alpha > 24)
     "min_margin": 0.085,      # Minimum clear whitespace margin on all 4 sides
@@ -102,6 +105,11 @@ def extract_transparent_asset(
     bg_r, bg_g, bg_b = sample_corner_bg(px, w, h)
     bg_L = 0.299 * bg_r + 0.587 * bg_g + 0.114 * bg_b
 
+    # Resolution-adaptive scaling relative to 2336px reference:
+    # linear distances scale proportionally; pixel-area thresholds scale quadratically.
+    res_scale = w / 2336.0
+    area_scale = res_scale * res_scale
+
     bg_lum = float(params["bg_lum"])
     sat_tol = int(params["sat_tol"])
     edge_step = float(params["edge_step"])
@@ -109,7 +117,13 @@ def extract_transparent_asset(
     shadow_lum = float(params["shadow_lum"])
     shadow_sat = int(params["shadow_sat"])
     shadow_warm_max = int(params["shadow_warm_max"])
-    shadow_grad_max = float(params["shadow_grad_max"])
+    raw_shadow_grad = float(params["shadow_grad_max"])
+    auto_scale_grad = bool(params.get("auto_scale_grad", True))
+    shadow_grad_max = (
+        raw_shadow_grad / max(0.58, res_scale)
+        if auto_scale_grad and res_scale < 0.95
+        else raw_shadow_grad
+    )
     shadow_y_min = int(h * float(params["shadow_y_min"]))
     shadow_excl = [
         (int(w * b[0]), int(h * b[1]), int(w * b[2]), int(h * b[3]))
@@ -121,10 +135,22 @@ def extract_transparent_asset(
     hole_lum = float(params["hole_lum"])
     hole_sat = int(params["hole_sat"])
     hole_warm_max = int(params["hole_warm_max"])
-    hole_min_area = int(params["hole_min_area"])
-    hole_max_area = int(params["hole_max_area"])
+    hole_min_area = max(3, int(round(int(params["hole_min_area"]) * area_scale)))
+    hole_max_area = max(hole_min_area, int(round(int(params["hole_max_area"]) * area_scale)))
+    hole_boxes_param = params.get("hole_boxes")
     hole_box = params.get("hole_box")
-    defringe_radius = int(params["defringe_radius"])
+    if hole_boxes_param:
+        hole_regions = [
+            (int(w * b[0]), int(h * b[1]), int(w * b[2]), int(h * b[3]))
+            for b in hole_boxes_param
+        ]
+    elif hole_box:
+        hole_regions = [(int(w * hole_box[0]), int(h * hole_box[1]), int(w * hole_box[2]), int(h * hole_box[3]))]
+    else:
+        hole_regions = [(0, 0, w, h)]
+    defringe_radius = max(1, int(math.ceil(int(params["defringe_radius"]) * res_scale)))
+    sample_rad = max(2, int(round(4 * res_scale)))
+    preserve_framing = bool(params.get("preserve_framing", False))
     fill_ratio = float(params["fill_ratio"])
     max_vis_ratio = float(params["max_vis_ratio"])
     min_margin = float(params["min_margin"])
@@ -196,7 +222,54 @@ def extract_transparent_asset(
                 state[n] = 1
                 q.append(n)
 
-    # Pass 2: Gradient-barrier smooth neutral contact shadow BFS
+    # Pass 2 (optional per asset): Selective enclosed studio-white hole removal
+    # Runs BEFORE smooth shadow BFS so newly opened interior gaps (viaduct arches,
+    # wheel spokes, kettle handles, key rings) also get soft shadow transitions!
+    holes_cleared = 0
+    if remove_holes:
+        visited = bytearray(total)
+        for hx0, hy0, hx1, hy1 in hole_regions:
+            for y in range(hy0, hy1):
+                row = y * w
+                for x in range(hx0, hx1):
+                    idx = row + x
+                    if (
+                        state[idx] == 0
+                        and visited[idx] == 0
+                        and lum[idx] >= hole_lum
+                        and chroma[idx] <= hole_sat
+                        and warmth[idx] <= hole_warm_max
+                    ):
+                        comp = [idx]
+                        visited[idx] = 1
+                        hq = deque([idx])
+                        while hq:
+                            ci = hq.popleft()
+                            cx = ci % w
+                            cy = ci // w
+                            for ni in (
+                                ci - 1 if cx > hx0 else -1,
+                                ci + 1 if cx + 1 < hx1 else -1,
+                                ci - w if cy > hy0 else -1,
+                                ci + w if cy + 1 < hy1 else -1,
+                            ):
+                                if (
+                                    ni >= 0
+                                    and state[ni] == 0
+                                    and visited[ni] == 0
+                                    and lum[ni] >= hole_lum
+                                    and chroma[ni] <= hole_sat
+                                    and warmth[ni] <= hole_warm_max
+                                ):
+                                    visited[ni] = 1
+                                    comp.append(ni)
+                                    hq.append(ni)
+                        if hole_min_area <= len(comp) <= hole_max_area:
+                            for ci in comp:
+                                state[ci] = 1
+                            holes_cleared += 1
+
+    # Pass 3: Gradient-barrier smooth neutral contact shadow BFS
     # Absorbs soft floor shadow all the way to the object's physical contour without
     # crossing sharp edges or warm ivory/white clay bodywork.
     if shadow_enabled:
@@ -269,54 +342,6 @@ def extract_transparent_asset(
                         edge_shadow.append(idx)
         for idx in edge_shadow:
             state[idx] = 2
-
-    # Pass 3 (optional per asset): Selective enclosed studio-white hole removal
-    holes_cleared = 0
-    if remove_holes:
-        hx0 = int(w * hole_box[0]) if hole_box else 0
-        hy0 = int(h * hole_box[1]) if hole_box else 0
-        hx1 = int(w * hole_box[2]) if hole_box else w
-        hy1 = int(h * hole_box[3]) if hole_box else h
-        visited = bytearray(total)
-        for y in range(hy0, hy1):
-            row = y * w
-            for x in range(hx0, hx1):
-                idx = row + x
-                if (
-                    state[idx] == 0
-                    and visited[idx] == 0
-                    and lum[idx] >= hole_lum
-                    and chroma[idx] <= hole_sat
-                    and warmth[idx] <= hole_warm_max
-                ):
-                    comp = [idx]
-                    visited[idx] = 1
-                    hq = deque([idx])
-                    while hq:
-                        ci = hq.popleft()
-                        cx = ci % w
-                        cy = ci // w
-                        for ni in (
-                            ci - 1 if cx > hx0 else -1,
-                            ci + 1 if cx + 1 < hx1 else -1,
-                            ci - w if cy > hy0 else -1,
-                            ci + w if cy + 1 < hy1 else -1,
-                        ):
-                            if (
-                                ni >= 0
-                                and state[ni] == 0
-                                and visited[ni] == 0
-                                and lum[ni] >= hole_lum
-                                and chroma[ni] <= hole_sat
-                                and warmth[ni] <= hole_warm_max
-                            ):
-                                visited[ni] = 1
-                                comp.append(ni)
-                                hq.append(ni)
-                    if hole_min_area <= len(comp) <= hole_max_area:
-                        for ci in comp:
-                            state[ci] = 1
-                        holes_cleared += 1
 
     # Pass 4: Foreground pinhole repair (fill tiny isolated 1-4px background speckles inside fg)
     pinholes = []
@@ -409,7 +434,7 @@ def extract_transparent_asset(
                 else:
                     # Estimate true unblended interior foreground RGB from deeper neighbors
                     sr = sg = sb = cnt = 0
-                    rad = 4
+                    rad = sample_rad
                     y0 = max(0, y - rad)
                     y1 = min(h, y + rad + 1)
                     x0 = max(0, x - rad)
@@ -503,10 +528,33 @@ def extract_transparent_asset(
     if fg_max_x <= fg_min_x or fg_max_y <= fg_min_y:
         raise RuntimeError(f"Empty foreground detected for {src_path}")
 
-    crop = out.crop((crop_min_x, crop_min_y, crop_max_x + 1, crop_max_y + 1))
-    cw, ch = crop.size
     fg_w = fg_max_x - fg_min_x + 1
     fg_h = fg_max_y - fg_min_y + 1
+
+    if preserve_framing:
+        canvas = out if (w == target_w and h == target_h) else out.resize((target_w, target_h), Image.Resampling.LANCZOS)
+        scale_x = target_w / w
+        scale_y = target_h / h
+        dst_path.parent.mkdir(parents=True, exist_ok=True)
+        canvas.save(dst_path, "PNG", optimize=True)
+        return {
+            "src": str(src_path),
+            "dst": str(dst_path),
+            "src_size": f"{w}x{h}",
+            "out_size": f"{target_w}x{target_h}",
+            "fg_pct_w": round((fg_w / w) * 100, 1),
+            "fg_pct_h": round((fg_h / h) * 100, 1),
+            "margins_pct": {
+                "L": round((fg_min_x / w) * 100, 1),
+                "R": round(((w - 1 - fg_max_x) / w) * 100, 1),
+                "T": round((fg_min_y / h) * 100, 1),
+                "B": round(((h - 1 - fg_max_y) / h) * 100, 1),
+            },
+            "holes_cleared": holes_cleared,
+        }
+
+    crop = out.crop((crop_min_x, crop_min_y, crop_max_x + 1, crop_max_y + 1))
+    cw, ch = crop.size
     vis_w = max(fg_w, vis_max_x - vis_min_x + 1)
     vis_h = max(fg_h, vis_max_y - vis_min_y + 1)
 
@@ -548,6 +596,8 @@ def extract_transparent_asset(
     return {
         "src": str(src_path),
         "dst": str(dst_path),
+        "src_size": f"{w}x{h}",
+        "out_size": f"{target_w}x{target_h}",
         "fg_pct_w": round((fg_w * scale / target_w) * 100, 1),
         "fg_pct_h": round((fg_h * scale / target_h) * 100, 1),
         "margins_pct": {
@@ -561,16 +611,20 @@ def extract_transparent_asset(
 
 
 def resolve_source_file(
-    asset_id: str,
+    entry: dict[str, Any],
     source_dir: Path,
     aliases: dict[str, str],
     all_pngs: dict[str, Path],
 ) -> Path | None:
+    asset_id = entry["id"]
     if asset_id in aliases:
         candidate = source_dir / aliases[asset_id]
         if candidate.is_file():
             return candidate
         raise FileNotFoundError(f"Configured alias for {asset_id} not found: {candidate}")
+    direct = source_dir / entry["source"]
+    if direct.is_file():
+        return direct
     return all_pngs.get(f"{asset_id}.png")
 
 
@@ -617,13 +671,18 @@ def main() -> None:
         if args.skip_existing and not args.force and dst.exists():
             skipped += 1
             continue
-        src = resolve_source_file(aid, args.source_dir, aliases, all_pngs)
+        src = resolve_source_file(entry, args.source_dir, aliases, all_pngs)
         if src is None:
             missing += 1
             continue
+        with Image.open(src) as probe:
+            src_w, _src_h = probe.size
         scale = MASTER_SCALE_BY_KIND.get(entry["kind"], 1.25)
-        tw = int(round(entry["width"] * scale))
-        th = int(round(entry["height"] * scale))
+        desired_w = int(round(entry["width"] * scale))
+        # Avoid unnecessary intermediate upscaling beyond source resolution
+        # while always meeting or exceeding the Asset-Manifest target contract.
+        tw = max(entry["width"], min(src_w, desired_w))
+        th = int(round(tw * entry["height"] / entry["width"]))
         params = {**global_defaults, **overrides.get(aid, {})}
         tasks.append((aid, str(src), str(dst), tw, th, params))
 

@@ -22,61 +22,16 @@ const byPersonalityName = new Map(
 );
 
 /**
- * Explicit registry of verified production WebP assets currently present under
- * public/images/. Updated at each artwork batch stage so pending assets remain
- * explicit and tracked in PROGRESS.md.
- *
- * Current inventory: 38 / 74 total manifest assets (38 / 60 products):
- *   - Everyday:       12 / 12
- *   - Luxury:         14 / 14
- *   - Real estate:    10 / 12
- *   - Businesses:      0 / 10
- *   - Infrastructure:  2 / 12
+ * Authoritative registry of all 74 verified production transparent WebP assets
+ * under web/public/images/:
+ *   - Products:      60 / 60 (Everyday 12, Luxury 14, Real estate 12, Businesses 10, Infrastructure 12)
+ *   - Categories:     5 / 5
+ *   - Personalities:  8 / 8
+ *   - Hero:           1 / 1
  */
-export const AVAILABLE_ASSET_PATHS = new Set<string>([
-  // Everyday (12 / 12)
-  "/images/products/cutting-chai.webp",
-  "/images/products/masala-dosa.webp",
-  "/images/products/chicken-biryani.webp",
-  "/images/products/monthly-groceries.webp",
-  "/images/products/running-shoes.webp",
-  "/images/products/bicycle.webp",
-  "/images/products/smartphone.webp",
-  "/images/products/refrigerator.webp",
-  "/images/products/smart-tv.webp",
-  "/images/products/macbook-air.webp",
-  "/images/products/scooter.webp",
-  "/images/products/hatchback-car.webp",
-  // Luxury (14 / 14)
-  "/images/products/designer-handbag.webp",
-  "/images/products/rolex-watch.webp",
-  "/images/products/diamond-necklace.webp",
-  "/images/products/harley-davidson.webp",
-  "/images/products/mercedes-benz-s-class.webp",
-  "/images/products/porsche-911.webp",
-  "/images/products/lamborghini-revuelto.webp",
-  "/images/products/rolls-royce-phantom.webp",
-  "/images/products/luxury-motorhome.webp",
-  "/images/products/helicopter.webp",
-  "/images/products/luxury-speedboat.webp",
-  "/images/products/private-jet.webp",
-  "/images/products/superyacht.webp",
-  "/images/products/private-island.webp",
-  // Real estate (10 / 12)
-  "/images/products/bengaluru-studio-apartment.webp",
-  "/images/products/bengaluru-3bhk.webp",
-  "/images/products/goa-beach-villa.webp",
-  "/images/products/mumbai-sea-facing-apartment.webp",
-  "/images/products/luxury-penthouse.webp",
-  "/images/products/farmhouse.webp",
-  "/images/products/heritage-mansion.webp",
-  "/images/products/apartment-building.webp",
-  "/images/products/commercial-office-building.webp",
-  "/images/products/shopping-mall.webp",
-  // Infrastructure (2 / 12)
-  "/images/products/cricket-stadium.webp",
-  "/images/products/regional-airport.webp",
-]);
+export const AVAILABLE_ASSET_PATHS = new Set<string>(
+  assetManifest.map((entry) => entry.path),
+);
 
 export function getAsset(kind: AssetEntry["kind"], id: string): AssetEntry | undefined {
   return byId.get(`${kind}:${id}`);

@@ -231,7 +231,8 @@ body {
 }
 
 .spend .hero h1 {
-  max-width: 16ch;
+  max-width: 17ch;
+  font-size: clamp(36px, 5.15vw, 72px);
 }
 
 .spend .hero-h1-line {
@@ -268,50 +269,17 @@ body {
   color: var(--muted);
 }
 
-/* 4:3 Hero Miniature Diorama Stage */
-.spend .hero-stage {
-  position: relative;
-  aspect-ratio: 4 / 3;
+/* Runtime-only minimal fallback if an image fails to load */
+.spend .art-error-fallback {
   width: 100%;
-  border-radius: 24px;
-  background: var(--soft);
-  border: 1px solid var(--line-warm);
-  padding: clamp(16px, 2.4vw, 28px);
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  grid-template-rows: repeat(2, 1fr);
-  gap: clamp(10px, 1.5vw, 16px);
-  overflow: hidden;
-}
-
-.spend .hero-diorama-cell {
-  position: relative;
-  border-radius: 16px;
-  background: var(--wash, var(--card-cream));
+  height: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 10px 10px 28px;
-  overflow: hidden;
-}
-
-.spend .hero-diorama-cell img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  display: block;
-}
-
-.spend .hero-diorama-tag {
-  position: absolute;
-  left: 10px;
-  bottom: 8px;
-  font: 600 11px/1.2 Inter, sans-serif;
-  color: var(--ink);
-  background: rgba(255, 250, 240, 0.88);
-  padding: 3px 8px;
-  border-radius: 999px;
-  font-variant-numeric: tabular-nums;
+  padding: 16px;
+  text-align: center;
+  font: 500 13px/1.35 Inter, sans-serif;
+  color: var(--muted);
 }
 
 /* ── Homepage Scale Teaser Band ─────────────────────────────────────── */
@@ -735,8 +703,7 @@ body {
   box-shadow: 0 3px 14px rgba(10, 10, 10, 0.06);
 }
 
-.spend .product[data-unaffordable="true"] .art img,
-.spend .product[data-unaffordable="true"] .art-pending-svg {
+.spend .product[data-unaffordable="true"] .art img {
   opacity: 0.62;
 }
 
@@ -921,42 +888,6 @@ body {
   font: 500 12px/1.3 Inter, sans-serif;
   color: var(--muted);
   text-align: center;
-}
-
-/* Temporary Isometric Clay Placeholder (honestly labelled when WebP not yet produced) */
-.spend .art-pending {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.spend .art-pending-svg {
-  width: 100%;
-  height: 100%;
-  display: block;
-  transition: transform 0.2s ease;
-}
-
-@media (hover: hover) {
-  .spend .product:hover .art-pending-svg {
-    transform: translateY(-3px) scale(1.02);
-  }
-}
-
-.spend .art-pending-tag {
-  position: absolute;
-  left: 6px;
-  bottom: 4px;
-  padding: 2px 7px;
-  border-radius: 999px;
-  background: rgba(255, 250, 240, 0.78);
-  font: 500 10px/1.2 Inter, sans-serif;
-  letter-spacing: 0.03em;
-  color: #595959;
-  pointer-events: none;
 }
 
 /* ── Sticky Wealth Sidebar ──────────────────────────────────────────── */
@@ -1563,24 +1494,6 @@ body {
   .spend .hero-lead {
     font-size: 15px;
     line-height: 1.5;
-  }
-
-  .spend .hero-stage {
-    border-radius: 20px;
-    padding: 12px;
-    gap: 10px;
-  }
-
-  .spend .hero-diorama-cell {
-    border-radius: 12px;
-    padding: 8px;
-  }
-
-  .spend .hero-diorama-tag {
-    font-size: 10px;
-    left: 6px;
-    bottom: 6px;
-    padding: 2px 6px;
   }
 
   .spend .brand-link {
@@ -2593,17 +2506,25 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* ── Hero Harbour City Stage (4:3) ──────────────────────────────────── */
+/* ── Hero Harbour City Stage (Unframed 4:3 Editorial Flagship) ──────── */
 
-.spend .hero-city-stage,
-.spend .hero-diorama-stage {
+.spend .hero-section .hero {
+  grid-template-columns: 6.5fr 5.5fr;
+  gap: clamp(24px, 3.2vw, 44px);
+  align-items: center;
+}
+
+.spend .hero-city-stage {
   position: relative;
   aspect-ratio: 4 / 3;
   width: 100%;
-  border-radius: 24px;
-  background: var(--soft);
-  border: 1px solid var(--line-warm);
-  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
 }
 
 .spend .hero-city-img {
@@ -2613,87 +2534,10 @@ body {
   display: block;
 }
 
-.spend .hero-diorama-backdrop {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-
-.spend .hero-piece {
-  position: absolute;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.spend .hero-piece img {
-  width: 100%;
-  height: auto;
-  display: block;
-  object-fit: contain;
-  filter: drop-shadow(0 8px 14px rgba(10, 10, 10, 0.08));
-}
-
-.spend .hero-piece-pill {
-  margin-top: -10px;
-  padding: 3px 8px;
-  border-radius: 999px;
-  background: rgba(255, 250, 240, 0.92);
-  border: 1px solid rgba(10, 10, 10, 0.1);
-  font: 600 11px/1.2 Inter, sans-serif;
-  color: var(--ink);
-  font-variant-numeric: tabular-nums;
-  position: relative;
-  z-index: 2;
-}
-
-.spend .hero-piece-stadium {
-  left: 4%;
-  top: 7%;
-  width: 45%;
-  z-index: 2;
-}
-
-.spend .hero-piece-airport {
-  right: 3%;
-  top: 4%;
-  width: 50%;
-  z-index: 1;
-}
-
-.spend .hero-piece-car {
-  left: 26%;
-  bottom: 13%;
-  width: 39%;
-  z-index: 4;
-}
-
-.spend .hero-piece-chai {
-  left: 4%;
-  bottom: 11%;
-  width: 27%;
-  z-index: 5;
-}
-
-.spend .hero-piece-necklace {
-  right: 5%;
-  bottom: 12%;
-  width: 31%;
-  z-index: 4;
-}
-
-.spend .hero-diorama-caption {
-  position: absolute;
-  right: 12px;
-  bottom: 10px;
-  padding: 3px 9px;
-  border-radius: 999px;
-  background: rgba(255, 250, 240, 0.85);
-  font: 500 10.5px/1.2 Inter, sans-serif;
-  color: var(--muted);
-  z-index: 6;
+.spend .hero-city-fallback {
+  border-radius: 24px;
+  background: var(--soft);
+  border: 1px solid var(--line-warm);
 }
 
 /* ── Editorial Section Headings ─────────────────────────────────────── */
@@ -3121,7 +2965,7 @@ body {
 
 .spend .tile-art {
   position: relative;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 4 / 3;
   width: 100%;
   display: flex;
   align-items: center;
@@ -3130,87 +2974,32 @@ body {
   border-radius: 16px;
 }
 
+@media (min-width: 768px) {
+  .spend .tile:nth-child(-n + 2) .tile-art {
+    aspect-ratio: 16 / 10;
+  }
+
+  .spend .tile-tagline {
+    min-height: 2.9em;
+  }
+}
+
 .spend .band {
   scroll-margin-top: calc(var(--header-offset, var(--head)) + 24px);
 }
 
-.spend .tile-art > img:not(.tile-cutout) {
+.spend .tile-scene-img {
   width: 100%;
   height: 100%;
   object-fit: contain;
   display: block;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.spend .tile-collage {
-  position: relative;
-}
-
-.spend .tile-cutout {
-  position: absolute;
-  height: auto;
-  max-height: 82%;
-  object-fit: contain;
-  display: block;
-  filter: drop-shadow(0 6px 10px rgba(10, 10, 10, 0.08));
-}
-
-.spend .tile-cutout-back {
-  width: 48%;
-  top: 2%;
-  left: 26%;
-  z-index: 1;
-}
-
-.spend .tile-cutout-front-left {
-  width: 30%;
-  left: 10%;
-  bottom: 4%;
-  z-index: 2;
-}
-
-.spend .tile-cutout-front-right {
-  width: 36%;
-  right: 9%;
-  bottom: 2%;
-  z-index: 2;
-}
-
-.spend .tile-cutout-hero {
-  width: 54%;
-  max-height: 92%;
-  height: auto;
-  position: relative;
-}
-
-.spend .tile-cutout-duo-left {
-  width: 52%;
-  left: 2%;
-  bottom: 4%;
-  z-index: 2;
-}
-
-.spend .tile-cutout-duo-right {
-  width: 54%;
-  right: 2%;
-  top: 4%;
-  z-index: 1;
-}
-
-.spend .tile-svg-scene svg {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-.spend .tile-pending-note {
-  position: absolute;
-  right: 8px;
-  bottom: 6px;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: rgba(255, 250, 240, 0.78);
-  font: 500 10.5px/1.2 Inter, sans-serif;
-  color: var(--muted);
+@media (hover: hover) {
+  .spend a.tile-link:hover .tile-scene-img {
+    transform: translateY(-3px) scale(1.025);
+  }
 }
 
 .spend .tile-body {
@@ -3492,15 +3281,9 @@ body {
     gap: 3px;
   }
 
-  .spend .hero-piece-pill {
-    font-size: 10px;
-    padding: 2px 6px;
-  }
-
-  .spend .hero-diorama-caption {
-    font-size: 9.5px;
-    right: 8px;
-    bottom: 6px;
+  .spend .hero-section .hero {
+    grid-template-columns: 1fr;
+    gap: 18px;
   }
 
   .spend .closing-band {
@@ -3688,7 +3471,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 16px;
+  padding: 10px;
   overflow: hidden;
 }
 
@@ -3699,22 +3482,10 @@ body {
   display: block;
 }
 
-.spend .personality-stage-svg svg {
+.spend .personality-stage-empty svg {
   width: 100%;
   height: 100%;
   display: block;
-}
-
-.spend .personality-pending-pill {
-  position: absolute;
-  right: 12px;
-  bottom: 10px;
-  padding: 3px 10px;
-  border-radius: 999px;
-  background: rgba(255, 250, 240, 0.86);
-  border: 1px solid rgba(10, 10, 10, 0.08);
-  font: 500 11px/1.2 Inter, sans-serif;
-  color: var(--muted);
 }
 
 /* ── Editorial Metrics & Highlights Strip ───────────────────────────── */

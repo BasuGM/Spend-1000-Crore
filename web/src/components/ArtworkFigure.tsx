@@ -1,7 +1,9 @@
+"use client";
+
+import { useState } from "react";
 import type { Category } from "../data/products.ts";
-import { getAssetByPath, isAssetReady } from "../lib/assets.ts";
+import { getAssetByPath } from "../lib/assets.ts";
 import { sitePath } from "../lib/paths.ts";
-import { PendingArtwork } from "./PendingArtwork.tsx";
 
 interface ArtworkFigureProps {
   id?: string;
@@ -14,27 +16,26 @@ interface ArtworkFigureProps {
 }
 
 export function ArtworkFigure({
-  id,
-  category,
   src,
   alt = "",
   label,
   priority = false,
   className,
 }: ArtworkFigureProps) {
+  const [failed, setFailed] = useState(false);
   const meta = getAssetByPath(src);
   const width = meta?.width ?? 800;
   const height = meta?.height ?? 600;
-  const ready = isAssetReady(src);
 
-  if (!ready) {
+  if (failed) {
     return (
-      <PendingArtwork
-        id={id ?? meta?.id ?? label.toLowerCase().replace(/\s+/g, "-")}
-        category={category}
-        label={label}
-        className={className}
-      />
+      <div
+        className={className ? `art-error-fallback ${className}` : "art-error-fallback"}
+        role={alt ? "img" : undefined}
+        aria-label={alt || undefined}
+      >
+        <span>{label}</span>
+      </div>
     );
   }
 
@@ -46,7 +47,9 @@ export function ArtworkFigure({
       height={height}
       loading={priority ? "eager" : "lazy"}
       decoding={priority ? "sync" : "async"}
+      fetchPriority={priority ? "high" : undefined}
       className={className}
+      onError={() => setFailed(true)}
     />
   );
 }

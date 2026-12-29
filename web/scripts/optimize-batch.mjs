@@ -77,8 +77,11 @@ for (const a of manifest) {
 
   const quality = Number(qualityOverrides[a.id] ?? 86);
   fs.mkdirSync(path.dirname(to), { recursive: true });
-  const info = await im
-    .resize(a.width, a.height, { fit: "contain", background: "#00000000" })
+  const pipeline =
+    meta.width === a.width && meta.height === a.height
+      ? im
+      : im.resize(a.width, a.height, { fit: "contain", background: "#00000000" });
+  const info = await pipeline
     .webp({ quality, alphaQuality: 100 })
     .toFile(to);
 

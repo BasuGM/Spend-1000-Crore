@@ -248,6 +248,161 @@
       "sat_tol": 5,
       "shadow_y_min": 0.46,
       "fill_ratio": 0.78
+    },
+    "city": {
+      "bg_lum": 251,
+      "sat_tol": 5,
+      "shadow_y_min": 0.36,
+      "fill_ratio": 0.82,
+      "max_vis_ratio": 0.90,
+      "min_margin": 0.055
+    },
+    "infrastructure": {
+      "bg_lum": 250,
+      "sat_tol": 6,
+      "shadow_y_min": 0.22,
+      "shadow_exclude_boxes": [
+        [0.14, 0.14, 0.60, 0.56]
+      ],
+      "shadow_lum": 152,
+      "shadow_sat": 9,
+      "shadow_warm_max": 9,
+      "shadow_grad_max": 8.0,
+      "remove_holes": true,
+      "hole_lum": 224,
+      "hole_sat": 9,
+      "hole_warm_max": 9,
+      "hole_min_area": 450,
+      "hole_max_area": 600000,
+      "hole_boxes": [
+        [0.14, 0.18, 0.86, 0.84]
+      ],
+      "fill_ratio": 0.80,
+      "max_vis_ratio": 0.88
+    },
+    "everyday": {
+      "bg_lum": 250,
+      "sat_tol": 6,
+      "shadow_y_min": 0.52,
+      "shadow_lum": 130,
+      "shadow_sat": 15,
+      "shadow_warm_max": 15,
+      "shadow_grad_max": 11.0,
+      "shadow_exclude_boxes": [
+        [0.24, 0.42, 0.50, 0.70]
+      ],
+      "remove_holes": true,
+      "hole_lum": 238,
+      "hole_sat": 8,
+      "hole_warm_max": 8,
+      "hole_min_area": 40,
+      "hole_max_area": 80000,
+      "hole_boxes": [
+        [0.62, 0.18, 0.78, 0.40],
+        [0.26, 0.56, 0.46, 0.78]
+      ],
+      "fill_ratio": 0.78,
+      "max_vis_ratio": 0.86
+    },
+    "luxury": {
+      "bg_lum": 250,
+      "sat_tol": 6,
+      "shadow_y_min": 0.36,
+      "shadow_exclude_boxes": [
+        [0.12, 0.12, 0.68, 0.54]
+      ],
+      "shadow_lum": 132,
+      "shadow_sat": 14,
+      "shadow_warm_max": 14,
+      "shadow_grad_max": 10.5,
+      "remove_holes": true,
+      "hole_lum": 244,
+      "hole_sat": 6,
+      "hole_warm_max": 6,
+      "hole_min_area": 30,
+      "hole_max_area": 60000,
+      "hole_boxes": [
+        [0.22, 0.34, 0.84, 0.80]
+      ],
+      "fill_ratio": 0.78,
+      "max_vis_ratio": 0.86
+    },
+    "real-estate": {
+      "bg_lum": 250,
+      "sat_tol": 6,
+      "shadow_y_min": 0.48,
+      "shadow_lum": 135,
+      "shadow_sat": 13,
+      "shadow_warm_max": 13,
+      "remove_holes": true,
+      "hole_lum": 242,
+      "hole_sat": 7,
+      "hole_warm_max": 7,
+      "hole_min_area": 18,
+      "hole_max_area": 40000,
+      "hole_boxes": [
+        [0.58, 0.24, 0.82, 0.56]
+      ],
+      "fill_ratio": 0.78,
+      "max_vis_ratio": 0.86
+    },
+    "businesses": {
+      "bg_lum": 250,
+      "sat_tol": 6,
+      "shadow_y_min": 0.46,
+      "shadow_lum": 126,
+      "shadow_sat": 15,
+      "shadow_warm_max": 15,
+      "shadow_grad_max": 11.5,
+      "fill_ratio": 0.78,
+      "max_vis_ratio": 0.86
+    },
+    "mogul": {
+      "bg_lum": 250,
+      "sat_tol": 6,
+      "shadow_y_min": 0.42,
+      "shadow_lum": 132,
+      "shadow_sat": 14,
+      "shadow_warm_max": 14,
+      "shadow_grad_max": 11.0,
+      "remove_holes": true,
+      "hole_lum": 218,
+      "hole_sat": 14,
+      "hole_warm_max": 14,
+      "hole_min_area": 24,
+      "hole_max_area": 240000,
+      "hole_boxes": [
+        [0.44, 0.08, 0.78, 0.64]
+      ],
+      "fill_ratio": 0.78,
+      "max_vis_ratio": 0.86
+    },
+    "people": {
+      "bg_lum": 250,
+      "sat_tol": 6,
+      "shadow_y_min": 0.52,
+      "shadow_lum": 130,
+      "shadow_sat": 15,
+      "shadow_warm_max": 15,
+      "shadow_grad_max": 11.0,
+      "remove_holes": true,
+      "hole_lum": 228,
+      "hole_sat": 10,
+      "hole_warm_max": 10,
+      "hole_min_area": 45,
+      "hole_max_area": 90000,
+      "hole_boxes": [
+        [0.62, 0.12, 0.84, 0.36],
+        [0.20, 0.48, 0.82, 0.90]
+      ],
+      "fill_ratio": 0.76,
+      "max_vis_ratio": 0.85
+    },
+    "minimalist": {
+      "bg_lum": 251,
+      "sat_tol": 5,
+      "shadow_y_min": 0.42,
+      "preserve_framing": true
     }
   },
   "webpQualityOverrides": {}

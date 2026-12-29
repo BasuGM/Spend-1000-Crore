@@ -2,15 +2,69 @@
 
 ## Current Status
 
-- **Completed:** Phase 6 + **Artwork Batch 1 Integration** (28 external Gemini clay illustrations processed, verified, and integrated)
-- **All 6 Implementation Phases:** Functional implementation, polish, accessibility, performance, CI/Pages workflows, and static export verification are complete.
-- **Artwork Progress:** **`38 / 74`** final clay WebP illustrations verified on disk (**`38 / 60` products**, `63.3%` of product catalogue; `36 / 74` remaining pending: `22` products + `14` hero/category/personality scenes).
-  - **Everyday:** `12 / 12` (100% complete)
-  - **Luxury:** `14 / 14` (100% complete)
-  - **Real estate:** `10 / 12` (`five-star-hotel-property`, `residential-township` pending)
-  - **Businesses:** `0 / 10` (pending)
-  - **Infrastructure:** `2 / 12` (`cricket-stadium`, `regional-airport` verified; 10 pending)
-  - **Hero / Categories / Personalities:** `0 / 14` (pending)
+- **Completed:** Phases 1–6 + **Artwork Batch 1 (28 assets)** + **Final Artwork Batch 2 Integration (36 assets)**
+- **All 6 Implementation Phases:** Functional implementation, visual polish, accessibility, performance, CI/Pages workflows, and static export verification are complete.
+- **Artwork Progress:** **`74 / 74` (100% COMPLETE)** final transparent clay WebP illustrations verified on disk and decoded in Chromium (`0` temporary placeholders remaining):
+  - **Products:** `60 / 60` (`Everyday 12/12`, `Luxury 14/14`, `Real estate 12/12`, `Businesses 10/10`, `Infrastructure 12/12`)
+  - **Category Scenes:** `5 / 5` (`everyday`, `luxury`, `real-estate`, `businesses`, `infrastructure`)
+  - **Personality Scenes:** `8 / 8` (`people`, `luxury-addict`, `mogul`, `tycoon`, `builder`, `collector`, `minimalist`, `balanced`)
+  - **Homepage Hero:** `1 / 1` (`hero/city.webp`)
+
+---
+
+## Final Artwork Integration — Batch 2 Summary (Completed 2026-12-30)
+
+### 1. Extraction, Resolution Handling & Reusable Pipeline Upgrades
+- Extracted all `36` external Gemini PNG masters (`11` at `2336 × 1752`, `25` at `1152 × 864`, all 4:3) verbatim from `spend-10000-crore-artwork-batch-2.zip` into `artwork-raw/gemini/batch-2/` (gitignored; strictly outside `web/` and `web/out/`). Added `Final-Artwork-Visual-QA.zip` and `spend-10000-crore-artwork-batch-2.zip` to `.gitignore`.
+- Upgraded `web/scripts/artwork-pipeline.py`, `web/scripts/contact-sheets.py`, and `web/scripts/optimize-batch.mjs`:
+  - **Single-pass master sizing**: Capped intermediate masters to `max(manifest_dim, min(src_dim, round(manifest_dim * scale)))` and skipped redundant sharp resize when dimensions already match, guaranteeing **0% upscaling** on all `1152 × 864` products (`→ 800 × 600`) and personalities (`→ 1024 × 768`).
+  - **Honest reporting of native-vs-target upscaling (6 scenes)**: To satisfy the `Asset-Manifest.json` dimension contract without artificial sharpening, the 6 `1152 × 864` editorial scenes underwent a single clean Lanczos pass: `hero/city.webp` (`1152 × 864 → 1600 × 1200`, `1.39×`) and the 5 category scenes `categories/{everyday,luxury,real-estate,businesses,infrastructure}.webp` (`1152 × 864 → 1200 × 900`, `1.04×`). Visual inspection at DPR 1 and DPR 2 confirmed crisp perceived sharpness with zero ringing or halo artifacts.
+  - **Resolution-adaptive matting**: Scaled pixel-area thresholds quadratically (`(w / 2336)²`) and linear defringe/sampling distances proportionally (`w / 2336`), moved selective enclosed-hole removal before smooth contact-shadow BFS so newly cleared arches/spokes/key-rings inherit soft shadows, and added `preserve_framing: true` for `minimalist.webp` to honor its intentional negative space.
+  - **8-Asset Pilot Validation**: Validated `city`, `infrastructure`, `everyday`, `balanced`, `collector`, `people`, `metro-line`, and `solar-power-plant` across 6 surfaces (Original, Pure White, Warm Cream, Assigned Wash, Dark Charcoal, Checkerboard), plus surgical dark-charcoal refinements on `mogul` (golden key ring openings), `businesses`, `luxury`, and `real-estate`.
+
+### 2. Application Integration, Placeholder Removal & Visual Polish
+- Updated `web/src/lib/assets.ts` to register all `74 / 74` manifest paths.
+- Removed obsolete temporary artwork infrastructure completely:
+  - Deleted `web/src/components/PendingArtwork.tsx`.
+  - Removed all temporary SVG/collage fallback branches from `ArtworkFigure.tsx`, `HeroCityArt.tsx`, `CategoryTiles.tsx`, `PersonalityIllustration.tsx`, and `infographic.ts` (preserving genuine runtime `onError` fallbacks and the empty-basket `spent === 0` untouched-vault graphic).
+  - Removed ~296 lines of dead temporary CSS from `web/src/styles/components.css`.
+- **Homepage Hero (`6.5fr 5.5fr` vs `6fr 6fr` comparison)**:
+  - Removed card border and `--soft` container background from `.hero-city-stage` so the transparent harbour city sits natively on the `#FFFAF0` cream canvas.
+  - Visually compared `6.5fr 5.5fr` against `6fr 6fr` at `1440 × 900` (DPR 1 & DPR 2) and `1280 × 800`: selected **`6.5fr 5.5fr`** (preserving a clean 3-line headline lockup without the orphaned `"all?"` line triggered by `6fr 6fr`) and refined `h1` fluid sizing (`clamp(36px, 5.15vw, 72px)`, `max-width: 17ch`) so `1280 × 800` also holds a crisp 3-line lockup (`206px` H1 height). Primary CTA remains comfortably above the fold at `375 × 667` (`351px` bottom).
+- **Category Tiles & Footer Branding**:
+  - Harmonized Row 1 (`16:10`) and Row 2 (`4:3`) category scene heights and added `min-height: 2.9em` on desktop `.tile-tagline` so all 3 Row 2 card headings and dividers align on a single horizontal baseline.
+  - Aligned the homepage footer brand emblem in `web/src/app/page.tsx` with the golden Clay Rupee coin emblem from `SiteHeader.tsx`.
+- **Results & 1200 × 630 Infographics**:
+  - Wired all 8 real `1024 × 768` personality WebPs into `/results/` and `web/src/lib/infographic.ts` (`156 × 117` 4:3 card frame); verified `The Minimalist` preserves generous negative space and all 8 exported PNG cards read crisply at social preview scale.
+
+### 3. Verification, Byte-Identity, Bundle Footprint & Performance
+- **Existing 38 WebPs Byte-Identity**: `shasum -a 256 -c` verified **38 / 38 pre-existing production WebPs remain byte-identical**.
+- **74 / 74 Asset & Transparency Audit**:
+  - `74 / 74` WebPs verified at exact `Asset-Manifest.json` dimensions, `alphaMin = 0`, `alphaMax = 255`, 4 transparent corners, **`0` budget exceptions**:
+    - `60` products (`800 × 600`): `17.6 KB – 76.6 KB` (`<= 160 KB` budget; Batch 2 products `40.0 – 66.1 KB`)
+    - `5` categories (`1200 × 900`): `75.6 – 130.2 KB` (`<= 450 KB` budget)
+    - `8` personalities (`1024 × 768`): `53.2 – 109.1 KB` (`<= 450 KB` budget)
+    - `1` hero (`1600 × 1200`): `162.1 KB` (`<= 450 KB` budget)
+  - Total WebP footprint across all 74 assets: **`4,155.6 KB`** (up from `1,742.1 KB` for 38 WebPs; `+2,413.5 KB` for 36 new illustrations).
+- **Before / After Static Export (`web/out/`) & First Load JS**:
+  - Before Batch 2: `71` files, `3,242.1 KB` total (`38` WebPs, `1,742.1 KB`); First Load JS: `/` `174 kB`, `/results` `177 kB`, `/spend` `185 kB`.
+  - After Batch 2: **`107` files, `5,595 KB` total** (`74` WebPs, `4,155.6 KB`; `0` leaked raw PNGs or test files); First Load JS **reduced** after placeholder removal: **`/` `171 kB` (`-3 kB`), `/results` `173 kB` (`-4 kB`), `/spend` `183 kB` (`-2 kB`)**.
+- **Measured Performance (Chromium 1440 × 900 DPR 2, local static export)**:
+  - `/` (Home): LCP `240–820 ms`, CLS `0.0021`, initial transfer `1,626.9 KB`, `0` idle rAF.
+  - `/spend/` (Shop): LCP `60–68 ms`, CLS `0.0194`, initial transfer `2,057.1 KB`, **`27 / 60` WebPs downloaded initially** (`33 / 60` below-the-fold products deferred via `loading="lazy"`), `0` idle rAF, `723 ms` for 20 rapid purchases.
+  - `/results/` (Report): LCP `112–744 ms`, CLS `0.0132`, initial transfer `935.5 KB` (`1` personality WebP = `72.7 KB`), `0` idle rAF.
+- **Automated Suites (Node `v24.24.0`)**:
+  - `kit/`: `check.mjs`, `7 / 7` tests, `art.mjs`, `tsc --noEmit` — **ALL PASSED**.
+  - `web/`: `tsc --noEmit` (`0` errors), `vitest run` (`28 / 28`, enforcing `74 / 74` manifest-to-disk sync & `PendingArtwork.tsx` removal) — **ALL PASSED**.
+  - Dual `basePath` static exports (`""` and `/Spend-1000-Crore`) + `static-export.e2e.mjs` (`107` files, `0` 404s, `0` broken images) — **BOTH PASSED**.
+  - `phase6-qa.mjs`: `24 / 24` route×viewport checks (`1440×900` down to `320×680`), `3 / 3` 200% zoom, keyboard nav, focus restoration, reduced motion, touch targets, `0` console errors — **ALL PASSED**.
+  - `final-artwork-qa.mjs`: Live Chromium decode of **`60 / 60` products**, **`5 / 5` categories**, **`8 / 8` personalities**, and **`1 / 1` hero** (`0` broken, `0` `data-placeholder`), plus all **8 / 8** `1200 × 630` personality PNG infographic exports verified (`137–156 KB` each) — **ALL PASSED**.
+- **Remaining Limitations (Documented Honestly)**:
+  1. Six editorial scenes (`hero/city.webp` and 5 `categories/*.webp`) originated at `1152 × 864` and were single-pass Lanczos resampled to satisfy the `1600 × 1200` / `1200 × 900` manifest dimensions (verified sharp on DPR 1 and DPR 2).
+  2. Chromium's built-in `loading="lazy"` viewport margin (~1250–2500px on fast local connections) prefetches below-the-fold homepage category tiles on tall desktop screens even though all 9 below-the-fold `<img>` tags carry `loading="lazy"`; on `/spend/`, lazy loading defers 33 of 60 product WebPs on initial load.
+  3. On `320 × 680` ultra-narrow phones (single-column stacked card), the first product `+` button sits slightly below the fixed bottom bar (`644px` vs `614px`), whereas `360 × 740`, `375 × 667`, and `390 × 844` all show the first product's `+` / `−` controls completely above the fold without scrolling.
+  4. As noted in `kit/data/pricing-methodology.md`, dynamic retail/real-estate/aviation price benchmarks represent fixed snapshot gameplay prices and should be re-verified if exact real-time market parity is desired later.
+- **Independent QA Archive**: Packaged `Final-Artwork-Visual-QA.zip` in the project root containing all 17 required visual evidence sets, contact sheets, before/after strips, all 8 personality renders & 8 exported PNG infographics, complete 74-asset inventory JSON, and written verification summary.
 
 ---
 
