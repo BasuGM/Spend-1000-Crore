@@ -1,0 +1,254 @@
+{
+  "$comment": "Declarative batch configuration for web/scripts/artwork-pipeline.py and optimize-batch.mjs. Extend for future artwork batches without modifying script logic.",
+  "aliases": {
+    "rolex-watch": "luxury/luxury-wristwatch.png",
+    "harley-davidson": "luxury/harley-davidson-motorcycle.png",
+    "farmhouse": "real-estate/farmhouse.png",
+    "heritage-mansion": "real-estate/heritage-mansion.png",
+    "apartment-building": "real-estate/apartment-building-v2.png"
+  },
+  "defaults": {
+    "bg_lum": 251,
+    "sat_tol": 5,
+    "edge_step": 8,
+    "shadow_enabled": true,
+    "shadow_lum": 148,
+    "shadow_sat": 10,
+    "shadow_warm_max": 10,
+    "shadow_grad_max": 8.5,
+    "shadow_y_min": 0.36,
+    "shadow_max_alpha": 135,
+    "shadow_gain": 1.15,
+    "remove_holes": false,
+    "defringe_radius": 3,
+    "fill_ratio": 0.76,
+    "max_vis_ratio": 0.85,
+    "min_margin": 0.085
+  },
+  "overrides": {
+    "scooter": {
+      "bg_lum": 251,
+      "sat_tol": 5,
+      "shadow_y_min": 0.45,
+      "shadow_lum": 140,
+      "shadow_sat": 11,
+      "shadow_warm_max": 11,
+      "shadow_grad_max": 9.0,
+      "remove_holes": true,
+      "hole_lum": 244,
+      "hole_sat": 6,
+      "hole_warm_max": 6,
+      "hole_min_area": 30,
+      "hole_max_area": 35000,
+      "fill_ratio": 0.76
+    },
+    "private-jet": {
+      "bg_lum": 252,
+      "sat_tol": 4,
+      "edge_step": 6,
+      "shadow_y_min": 0.48,
+      "shadow_exclude_boxes": [[0.18, 0.34, 0.52, 0.59]],
+      "shadow_lum": 142,
+      "shadow_sat": 11,
+      "shadow_warm_max": 11,
+      "shadow_grad_max": 9.5,
+      "remove_holes": false,
+      "fill_ratio": 0.78
+    },
+    "harley-davidson": {
+      "bg_lum": 250,
+      "sat_tol": 6,
+      "shadow_y_min": 0.48,
+      "shadow_lum": 122,
+      "shadow_sat": 11,
+      "shadow_warm_max": 11,
+      "shadow_grad_max": 9.5,
+      "remove_holes": true,
+      "hole_lum": 225,
+      "hole_sat": 11,
+      "hole_warm_max": 11,
+      "hole_min_area": 6,
+      "hole_max_area": 80000,
+      "defringe_radius": 3,
+      "fill_ratio": 0.76
+    },
+    "bengaluru-3bhk": {
+      "bg_lum": 252,
+      "sat_tol": 5,
+      "edge_step": 7,
+      "shadow_y_min": 0.36,
+      "shadow_lum": 165,
+      "shadow_sat": 8,
+      "shadow_warm_max": 8,
+      "remove_holes": false,
+      "fill_ratio": 0.78
+    },
+    "private-island": {
+      "bg_lum": 250,
+      "sat_tol": 6,
+      "shadow_y_min": 0.44,
+      "shadow_lum": 168,
+      "shadow_sat": 9,
+      "shadow_warm_max": 9,
+      "remove_holes": true,
+      "hole_lum": 238,
+      "hole_sat": 8,
+      "hole_warm_max": 8,
+      "hole_min_area": 10,
+      "hole_max_area": 45000,
+      "hole_box": [0.05, 0.05, 0.95, 0.62],
+      "defringe_radius": 3,
+      "fill_ratio": 0.78
+    },
+    "refrigerator": {
+      "bg_lum": 252,
+      "sat_tol": 4,
+      "shadow_y_min": 0.55,
+      "fill_ratio": 0.76
+    },
+    "macbook-air": {
+      "bg_lum": 252,
+      "sat_tol": 4,
+      "shadow_y_min": 0.48
+    },
+    "designer-handbag": {
+      "bg_lum": 251,
+      "sat_tol": 5,
+      "shadow_y_min": 0.52,
+      "remove_holes": true,
+      "hole_lum": 236,
+      "hole_sat": 9,
+      "hole_warm_max": 9,
+      "hole_min_area": 60,
+      "hole_max_area": 140000,
+      "hole_box": [0.14, 0.05, 0.88, 0.92]
+    },
+    "rolex-watch": {
+      "bg_lum": 251,
+      "sat_tol": 5,
+      "shadow_y_min": 0.42,
+      "shadow_lum": 175,
+      "shadow_sat": 9,
+      "shadow_warm_max": 9,
+      "shadow_grad_max": 7.0,
+      "remove_holes": false,
+      "fill_ratio": 0.77
+    },
+    "porsche-911": {
+      "fill_ratio": 0.79,
+      "max_vis_ratio": 0.88
+    },
+    "lamborghini-revuelto": {
+      "fill_ratio": 0.79,
+      "max_vis_ratio": 0.88
+    },
+    "luxury-motorhome": {
+      "bg_lum": 252,
+      "sat_tol": 4,
+      "edge_step": 7,
+      "shadow_y_min": 0.48,
+      "fill_ratio": 0.78,
+      "max_vis_ratio": 0.88
+    },
+    "helicopter": {
+      "bg_lum": 251,
+      "sat_tol": 5,
+      "shadow_y_min": 0.48,
+      "remove_holes": true,
+      "hole_lum": 236,
+      "hole_sat": 9,
+      "hole_warm_max": 9,
+      "hole_min_area": 16,
+      "hole_max_area": 90000,
+      "fill_ratio": 0.78
+    },
+    "luxury-speedboat": {
+      "bg_lum": 252,
+      "sat_tol": 4,
+      "edge_step": 7,
+      "shadow_y_min": 0.48,
+      "remove_holes": true,
+      "hole_lum": 236,
+      "hole_sat": 8,
+      "hole_warm_max": 8,
+      "hole_min_area": 30,
+      "hole_max_area": 60000,
+      "hole_box": [0.22, 0.14, 0.74, 0.56],
+      "fill_ratio": 0.78
+    },
+    "superyacht": {
+      "bg_lum": 252,
+      "sat_tol": 4,
+      "edge_step": 7,
+      "shadow_y_min": 0.46,
+      "fill_ratio": 0.78
+    },
+    "bengaluru-studio-apartment": {
+      "bg_lum": 252,
+      "sat_tol": 5,
+      "edge_step": 7,
+      "shadow_y_min": 0.36,
+      "fill_ratio": 0.78
+    },
+    "goa-beach-villa": {
+      "bg_lum": 251,
+      "sat_tol": 5,
+      "shadow_y_min": 0.44,
+      "remove_holes": true,
+      "hole_lum": 242,
+      "hole_sat": 6,
+      "hole_warm_max": 6,
+      "hole_min_area": 12,
+      "hole_max_area": 20000,
+      "hole_box": [0.05, 0.05, 0.95, 0.52],
+      "fill_ratio": 0.78
+    },
+    "mumbai-sea-facing-apartment": {
+      "bg_lum": 252,
+      "sat_tol": 5,
+      "edge_step": 7,
+      "shadow_y_min": 0.42,
+      "fill_ratio": 0.78
+    },
+    "luxury-penthouse": {
+      "bg_lum": 252,
+      "sat_tol": 5,
+      "edge_step": 7,
+      "shadow_y_min": 0.42,
+      "fill_ratio": 0.78
+    },
+    "farmhouse": {
+      "bg_lum": 251,
+      "sat_tol": 5,
+      "shadow_y_min": 0.40,
+      "fill_ratio": 0.78
+    },
+    "heritage-mansion": {
+      "bg_lum": 251,
+      "sat_tol": 5,
+      "shadow_y_min": 0.44,
+      "fill_ratio": 0.80,
+      "max_vis_ratio": 0.88
+    },
+    "apartment-building": {
+      "bg_lum": 251,
+      "sat_tol": 5,
+      "shadow_y_min": 0.46,
+      "fill_ratio": 0.79,
+      "max_vis_ratio": 0.88
+    },
+    "commercial-office-building": {
+      "bg_lum": 251,
+      "sat_tol": 5,
+      "shadow_y_min": 0.46,
+      "fill_ratio": 0.78
+    },
+    "shopping-mall": {
+      "bg_lum": 251,
+      "sat_tol": 5,
+      "shadow_y_min": 0.46,
+      "fill_ratio": 0.78
+    }
+  },
+  "webpQualityOverrides": {}
+}

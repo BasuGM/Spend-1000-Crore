@@ -2,9 +2,57 @@
 
 ## Current Status
 
-- **Completed:** Phase 6 — Independent Visual Audit Fixes, Final Polish, Accessibility, 200% Zoom, Performance Profiling, Full E2E Regression Suite & `Phase-6-Final-QA.zip`
-- **All 6 Implementation Phases:** Functional implementation, polish, accessibility, performance, and static export verification are complete.
-- **Artwork Progress:** `10 / 74` final clay WebP illustrations verified on disk (`64 / 74` pending due to external `image-generator` HTTP 429 quota cooldown; polished fallbacks active behind `AVAILABLE_ASSET_PATHS` and honestly tracked below — **functional readiness is complete; final illustrated visual readiness awaits the remaining 64 WebP assets**).
+- **Completed:** Phase 6 + **Artwork Batch 1 Integration** (28 external Gemini clay illustrations processed, verified, and integrated)
+- **All 6 Implementation Phases:** Functional implementation, polish, accessibility, performance, CI/Pages workflows, and static export verification are complete.
+- **Artwork Progress:** **`38 / 74`** final clay WebP illustrations verified on disk (**`38 / 60` products**, `63.3%` of product catalogue; `36 / 74` remaining pending: `22` products + `14` hero/category/personality scenes).
+  - **Everyday:** `12 / 12` (100% complete)
+  - **Luxury:** `14 / 14` (100% complete)
+  - **Real estate:** `10 / 12` (`five-star-hotel-property`, `residential-township` pending)
+  - **Businesses:** `0 / 10` (pending)
+  - **Infrastructure:** `2 / 12` (`cricket-stadium`, `regional-airport` verified; 10 pending)
+  - **Hero / Categories / Personalities:** `0 / 14` (pending)
+
+---
+
+## Artwork Batch 1 Summary (Completed 2026-12-29)
+
+### 1. Extraction, Mapping & Reusable Pipeline
+- Extracted all `31` external Gemini PNG masters (`2336 × 1752`) from `spend-10000-crore-generated-clay-images.zip` into `artwork-raw/gemini/` unmodified; added the large source archive, `artwork-raw/gemini/`, and `Artwork-Batch-*-QA.zip` to `.gitignore`.
+- Built reusable, manifest-driven tooling for current and future batches:
+  - `web/scripts/artwork-pipeline.py` — corner-calibrated studio backdrop removal, gradient-barrier smooth contact shadow absorption (with optional `shadow_exclude_boxes`), per-asset selective enclosed-hole clearing (`remove_holes` + `hole_box`), foreground pinhole repair, multi-ring edge color decontamination, and baseline-matched optical framing (`1200 × 900` transparent masters for products; manifest-scaled for categories/personalities/hero).
+  - `web/scripts/artwork-batch-config.json` — declarative filename alias mapping (`luxury-wristwatch.png` → `rolex-watch`, `harley-davidson-motorcycle.png` → `harley-davidson`), selected alternative paths, and per-asset overrides.
+  - `web/scripts/contact-sheets.py` — reusable grid and multi-backdrop QA strip generator (`category`, `white`, `charcoal`, and before-and-after strips).
+  - `web/scripts/optimize-batch.mjs` — enhanced with `--skip-existing` and optional per-asset WebP quality overrides.
+
+### 2. Five-Asset Pilot Validation & Iterative Matting Refinements
+- Validated first on the 5 high-risk pilot assets (`scooter`, `private-jet`, `harley-davidson`, `bengaluru-3bhk`, `private-island`) across category washes, `#FFFFFF`, and `#1C1C1E` dark charcoal.
+- Refined gradient-barrier shadow absorption (`shadow_lum`, `shadow_warm_max`, `shadow_exclude_boxes` for `private-jet`'s far-left silver wing) and selective interior hole removal (`luxury-speedboat` canopy posts, `designer-handbag` handle + coiled strap loop, `harley-davidson` wheel spokes, `private-island` palm fronds, `scooter` rear grab-rail), eliminating white shadow shelves and halos on dark charcoal.
+
+### 3. Alternative Property Selections (Unused Versions Preserved in `artwork-raw/gemini/real-estate/`)
+- **Farmhouse → Selected `farmhouse.png` (v1)** (unused: `farmhouse-v2.png`): Tighter architectural massing with foreground turquoise pool, stronger L-shaped terracotta roof silhouette, and better readability at `240 × 180` card thumbnail size.
+- **Heritage mansion → Selected `heritage-mansion.png` (v1)** (unused: `heritage-mansion-v2.png`): Warmer Indian colonial bungalow palette, stronger terracotta-vs-cream figure-ground contrast, iconic banyan tree, and more compact isometric proportions.
+- **Apartment building → Selected `apartment-building-v2.png` (v2)** (unused: `apartment-building.png`): Richer sculptural clay forms, cohesive rounded foliage matching Farmhouse and Heritage mansion, cleaner rooftop without fragile wire clotheslines, and clear stilt-parking Indian apartment identity at card scale.
+
+### 4. Verification, Byte-Identity & Production Bundle Impact
+- **Existing 10 WebPs Byte-Identity**: `shasum -a 256 -c` verified **10 / 10 existing production WebPs remain byte-identical**.
+- **Transparency & Size Budget Audit (38 / 38 WebPs)**:
+  - Every WebP verified at exact `800 × 600` (4:3), `alphaMin = 0`, `alphaMax = 255`, all 4 perimeter corners transparent (`alpha = 0`).
+  - **28 new WebPs**: `17.6 KB` (`refrigerator.webp`) to `76.6 KB` (`goa-beach-villa.webp`) at full `q=86, alphaQuality=100` — **0 budget exceptions** (`<= 160 KB` target met on all 38 files).
+  - **Total WebP footprint**: `443.0 KB` (10 existing) → **`1,742.1 KB`** (38 total; `+1,299.1 KB` for 28 new illustrations, avg `46.4 KB` each).
+- **Before / After Static Export (`web/out/`)**:
+  - Before Batch 1: `43` files, `1,968.0 KB` total (`10` WebPs, `443.0 KB`).
+  - After Batch 1: **`71` files, `3,242.1 KB` total** (`38` WebPs, `1,742.1 KB`; `0` raw PNG masters or alternative variants leaked into `web/out/`).
+  - First Load JS unchanged (`/` `174 kB`, `/results` `177 kB`, `/spend` `185 kB`).
+- **Automated Tests & Live UI QA**:
+  - `kit/`: `check.mjs`, `7 / 7` tests, `tsc --noEmit` — **PASSED**.
+  - `web/`: `tsc --noEmit` (`0` errors), `vitest run` (`28 / 28`, including dynamic disk-to-registry sync + explicit 38-asset Batch 1 check), `static-export.e2e.mjs` on BOTH `/Spend-1000-Crore` and `/` (`71` files, `0` 404s, `0` broken images), `phase6-qa.mjs` (`24 / 24` viewports, `3 / 3` 200% zoom, `0` console errors, `0` idle rAF) — **ALL PASSED**.
+  - Live browser decode check: **38 / 38 product `<img>` elements** decoded at `800 × 600` (`0` broken) across Desktop (`1440 × 900`), Tablet (`768 × 1024`), and Mobile (`390 × 844`).
+- **Remaining Pending Artwork (`36 / 74`)**:
+  1. **Homepage harbour city (`0 / 1`)**: `/images/hero/city.webp`
+  2. **Category scenes (`0 / 5`)**: `everyday`, `luxury`, `real-estate`, `businesses`, `infrastructure`
+  3. **Personality illustrations (`0 / 8`)**: `people`, `luxury-addict`, `mogul`, `tycoon`, `builder`, `collector`, `minimalist`, `balanced`
+  4. **Remaining 22 product illustrations**: `2` Real estate (`five-star-hotel-property`, `residential-township`), `10` Businesses, `10` Infrastructure.
+- **QA Archive**: Created `Artwork-Batch-1-QA.zip` in the project root with all 38-asset contact sheets (category, white, dark charcoal), alternative comparison sheet, 8-asset before/after strip, 9 live desktop/tablet/mobile UI screenshots, audit JSON, summary report, and updated `PROGRESS.md`.
 
 ---
 

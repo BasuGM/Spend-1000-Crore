@@ -13,6 +13,11 @@ web/next-env.d.ts
 test-results/
 playwright-report/
 Phase-*-QA.zip
+Artwork-Batch-*-QA.zip
+
+# Large external raw artwork archives
+spend-10000-crore-generated-clay-images.zip
+artwork-raw/gemini/
 
 # OS & editor files
 .DS_Store

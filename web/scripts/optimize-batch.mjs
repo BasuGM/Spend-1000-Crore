@@ -1,9 +1,13 @@
 #!/usr/bin/env node
 /**
- * Incremental artwork optimizer mirroring kit/scripts/optimize-images.mjs
- * without modifying the original kit. Only optimizes raw PNGs currently present
- * in artwork-raw/ (or specific IDs passed via --only=id1,id2), while enforcing
- * the kit's alpha transparency, minimum dimension, and file size checks.
+ * Reusable incremental artwork optimizer mirroring kit/scripts/optimize-images.mjs
+ * without modifying the original kit.
+ *
+ * Features:
+ *   - Supports --only=id1,id2,... for targeted batches
+ *   - Supports --skip-existing to preserve previously verified WebPs byte-for-byte
+ *   - Supports optional per-asset WebP quality overrides in artwork-batch-config.json
+ *   - Enforces kit alpha transparency, minimum dimensions, and size-budget reporting
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -19,7 +23,18 @@ const manifest = JSON.parse(
 
 const args = process.argv.slice(2);
 const onlyArg = args.find((a) => a.startsWith("--only="));
-const onlySet = onlyArg ? new Set(onlyArg.slice(7).split(",").filter(Boolean)) : null;
+const onlySet = onlyArg
+  ? new Set(onlyArg.slice(7).split(",").filter(Boolean))
+  : null;
+const skipExisting = args.includes("--skip-existing");
+const configArg = args.find((a) => a.startsWith("--config="));
+const configPath = configArg
+  ? path.resolve(configArg.slice(9))
+  : path.join(import.meta.dirname, "artwork-batch-config.json");
+const batchCfg = fs.existsSync(configPath)
+  ? JSON.parse(fs.readFileSync(configPath, "utf8"))
+  : {};
+const qualityOverrides = batchCfg.webpQualityOverrides ?? {};
 
 const srcRoot = path.join(rootDir, "artwork-raw");
 const destRoot = path.join(rootDir, "web/public");
@@ -27,39 +42,60 @@ const destRoot = path.join(rootDir, "web/public");
 sharp.concurrency(1);
 
 let converted = 0;
-let skipped = 0;
+let skippedExisting = 0;
+let pending = 0;
+const warnings = [];
 
 for (const a of manifest) {
   if (onlySet && !onlySet.has(a.id)) continue;
   const file = path.join(srcRoot, a.source);
   const to = path.join(destRoot, a.path);
 
+  if (skipExisting && fs.existsSync(to)) {
+    skippedExisting++;
+    continue;
+  }
+
   if (!fs.existsSync(file)) {
-    skipped++;
+    pending++;
     continue;
   }
 
   const im = sharp(file);
   const meta = await im.metadata();
   const stats = await im.stats();
-  if (!meta.hasAlpha || meta.width < a.width || meta.height < a.height || stats.isOpaque) {
+  if (
+    !meta.hasAlpha ||
+    meta.width < a.width ||
+    meta.height < a.height ||
+    stats.isOpaque
+  ) {
     throw new Error(
       `Need full-size transparent image for ${a.id}: got ${meta.width}x${meta.height}, hasAlpha=${meta.hasAlpha}, isOpaque=${stats.isOpaque}`,
     );
   }
 
+  const quality = Number(qualityOverrides[a.id] ?? 86);
   fs.mkdirSync(path.dirname(to), { recursive: true });
   const info = await im
     .resize(a.width, a.height, { fit: "contain", background: "#00000000" })
-    .webp({ quality: 86, alphaQuality: 100 })
+    .webp({ quality, alphaQuality: 100 })
     .toFile(to);
 
   const maxBytes = a.kind === "products" ? 160000 : 450000;
+  const flag = info.size > maxBytes ? " [OVER BUDGET]" : "";
   if (info.size > maxBytes) {
-    console.warn(`Review size: ${a.path} is ${info.size} bytes (budget ${maxBytes})`);
+    warnings.push(`${a.path}: ${(info.size / 1024).toFixed(1)} KB (budget ${Math.round(maxBytes / 1024)} KB)`);
   }
-  console.log(`Optimized ${a.path} (${info.width}x${info.height}, ${(info.size / 1024).toFixed(1)} KB)`);
+  console.log(
+    `Optimized ${a.path} (${info.width}x${info.height}, q=${quality}, ${(info.size / 1024).toFixed(1)} KB)${flag}`,
+  );
   converted++;
 }
 
-console.log(`Batch optimization complete: ${converted} converted, ${skipped} pending.`);
+if (warnings.length > 0) {
+  console.warn("Budget exceptions to review:\n  " + warnings.join("\n  "));
+}
+console.log(
+  `Batch optimization complete: ${converted} converted, ${skippedExisting} skipped-existing, ${pending} pending.`,
+);

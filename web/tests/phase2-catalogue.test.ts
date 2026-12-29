@@ -160,15 +160,50 @@ describe("Phase 2 — 60-Product Catalogue, Filtering, Hold Engine & Sources", (
     expect(remaining(useGameStore.getState().game)).toBeLessThan(START_INR);
   });
 
-  it("verifies every asset registered in AVAILABLE_ASSET_PATHS exists on disk and in manifest", () => {
+  it("syncs AVAILABLE_ASSET_PATHS 1-to-1 with disk WebPs and validates Batch 1 coverage (38 unique products)", () => {
     const publicDir = path.resolve(import.meta.dirname, "../public");
-    expect(AVAILABLE_ASSET_PATHS.size).toBe(10);
-    for (const relPath of AVAILABLE_ASSET_PATHS) {
-      expect(getAssetByPath(relPath)).toBeDefined();
-      const fullPath = path.join(publicDir, relPath.replace(/^\//, ""));
-      expect(fs.existsSync(fullPath), `missing WebP file ${fullPath}`).toBe(
-        true,
-      );
+    const productsDir = path.join(publicDir, "images/products");
+    const diskFiles = fs
+      .readdirSync(productsDir)
+      .filter((f) => f.endsWith(".webp"))
+      .sort();
+    const diskPaths = diskFiles.map((f) => `/images/products/${f}`);
+
+    // Derive expected coverage dynamically from approved public inventory
+    expect(Array.from(AVAILABLE_ASSET_PATHS).sort()).toEqual(diskPaths);
+
+    // Explicit Batch 1 inventory assertion: 10 existing + 28 new = 38 unique products
+    expect(AVAILABLE_ASSET_PATHS.size).toBe(38);
+
+    // Guard against unmapped alias or alternative duplicate filenames in production
+    for (const file of diskFiles) {
+      expect(file).not.toMatch(/-v2\.webp$/);
+      expect(file).not.toBe("luxury-wristwatch.webp");
+      expect(file).not.toBe("harley-davidson-motorcycle.webp");
     }
+
+    const byCategory: Record<string, number> = {};
+    for (const relPath of AVAILABLE_ASSET_PATHS) {
+      const entry = getAssetByPath(relPath);
+      expect(entry, `manifest entry missing for ${relPath}`).toBeDefined();
+      const product = products.find((p) => p.image === relPath);
+      expect(product, `product binding missing for ${relPath}`).toBeDefined();
+      byCategory[product!.category] = (byCategory[product!.category] ?? 0) + 1;
+
+      const fullPath = path.join(publicDir, relPath.replace(/^\//, ""));
+      const stat = fs.statSync(fullPath);
+      expect(stat.size, `${relPath} should be non-empty`).toBeGreaterThan(5000);
+      expect(
+        stat.size,
+        `${relPath} (${(stat.size / 1024).toFixed(1)} KB) exceeded 160 KB budget`,
+      ).toBeLessThanOrEqual(160_000);
+    }
+
+    expect(byCategory).toEqual({
+      everyday: 12,
+      luxury: 14,
+      "real-estate": 10,
+      infrastructure: 2,
+    });
   });
 });
