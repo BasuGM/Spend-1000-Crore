@@ -1,0 +1,10 @@
+# Release checklist
+The included layout test exercises a CSS fixture with blank art areas. Capture real routes after implementation. Check 1440×900, 1280×800, 1024×768, 768×1024, 390×844, 360×740 and 320×680. Repeat affected screenshots after every correction.
+
+- [ ] Home. Read the heading aloud at each wrap. Keep ₹ with its number. Align the heading and illustration by optical mass and keep Play visible at 375×667. Verify the five tiles form 2 + 3 on desktop. Review the preview at 200% zoom.
+- [ ] Spend. Compare default, searched, unaffordable, at-cap and exact-zero states. Check the longest title, 1,000 cups, ₹15 change and ₹1,00,00,00,00,000 balance. Reserve space for line totals. Check plus and minus remain aligned across each row. Provide a reason alongside disabled controls.
+- [ ] Scroll through all 60 cards. Inspect sticky offsets after the navigation wraps. Test keyboard focus behind sticky bars. Make expanded wealth dismissible and restore focus. Avoid trapping touch scroll. Confirm one hold produces one undo even after pointer cancellation.
+- [ ] Check the 40 × 25 canvas at both device pixel ratios. Use an accessible table of exact amounts and a numeric magnifier for tiny contributions. Inspect shared cells and refunded blocks. Never communicate ownership by colour alone.
+- [ ] Results. Test empty, one purchase, all categories, 20+ items and exact zero. Review first five receipt rows and full list, tabular alignment, wrapped amounts, title and export. Compare downloaded totals to the actual basket.
+- [ ] Check Inter 400/500/600 and ₹ at all sizes. Check contrast on washed cards, visible focus, 44px controls and keyboard-only dialogs. Test system reduced motion and mute. Stop counters on unmount. Verify idle pages stop requesting frames.
+- [ ] On the target 8 GB M1 Air measure scrolling, rapid buying, image decoding and grid animation in a production build. Load the hero eagerly and other images lazily. Reserve 4:3 dimensions to avoid shifts. Record devices tested and any skipped checks.

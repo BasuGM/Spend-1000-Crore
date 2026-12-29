@@ -1,0 +1,482 @@
+[
+  {
+    "id": "cutting-chai",
+    "url": "https://ambolijuicecafe.in/menu/cutting-chai/",
+    "publisherDomain": "ambolijuicecafe.in",
+    "reviewed": "2026-12-29",
+    "basis": "menu",
+    "benchmark": "Amboli café cutting chai ₹15"
+  },
+  {
+    "id": "masala-dosa",
+    "url": "https://indiarestros.com/r/the-darshini-flavours-of-bangalore-nehru-nagar-j7a35ww0yf/menu",
+    "publisherDomain": "indiarestros.com",
+    "reviewed": "2026-12-29",
+    "basis": "menu",
+    "benchmark": "Bengaluru Darshini masala dosa ₹80"
+  },
+  {
+    "id": "chicken-biryani",
+    "url": "https://www.paradisefoodcourt.in/images/menu/bengaluru/bel/bel-Express-Menu.pdf#page=2",
+    "publisherDomain": "www.paradisefoodcourt.in",
+    "reviewed": "2026-12-29",
+    "basis": "menu",
+    "benchmark": "Paradise Bengaluru single chicken meal ₹269"
+  },
+  {
+    "id": "monthly-groceries",
+    "url": "https://www.laxmisupermart.in/blog/shopping-guides/grocery-budget-family-of-4-india",
+    "publisherDomain": "www.laxmisupermart.in",
+    "reviewed": "2026-12-29",
+    "basis": "estimate",
+    "benchmark": "Family staples for one month ₹6,000–8,500"
+  },
+  {
+    "id": "running-shoes",
+    "url": "https://www.decathlon.in/c/running-shoes-25400",
+    "publisherDomain": "www.decathlon.in",
+    "reviewed": "2026-12-29",
+    "basis": "retail",
+    "benchmark": "Jogflow 100 ₹999"
+  },
+  {
+    "id": "bicycle",
+    "url": "https://www.decathlon.in/c/mountain-bikes-25537",
+    "publisherDomain": "www.decathlon.in",
+    "reviewed": "2026-12-29",
+    "basis": "retail",
+    "benchmark": "Single-speed mountain bike ₹8,999"
+  },
+  {
+    "id": "smartphone",
+    "url": "https://www.apple.com/in/shop/buy-iphone/iphone-17",
+    "publisherDomain": "www.apple.com",
+    "reviewed": "2026-12-29",
+    "basis": "retail",
+    "benchmark": "iPhone 17 higher-storage listing ₹99,900"
+  },
+  {
+    "id": "refrigerator",
+    "url": "https://comparisonbazaar.com/home-appliances/lg-185-litres-5-star-direct-cool-single-door-refrigerator-with-anti-ba",
+    "publisherDomain": "comparisonbazaar.com",
+    "reviewed": "2026-12-29",
+    "basis": "listing",
+    "benchmark": "LG 185 L five-star single-door ₹20,200"
+  },
+  {
+    "id": "smart-tv",
+    "url": "https://www.mi.com/in/event/televisions/",
+    "publisherDomain": "www.mi.com",
+    "reviewed": "2026-12-29",
+    "basis": "retail",
+    "benchmark": "Xiaomi 43-inch Pro QLED ₹29,999"
+  },
+  {
+    "id": "macbook-air",
+    "url": "https://www.apple.com/in/newsroom/2026/03/apple-introduces-the-new-macbook-air-with-m5/",
+    "publisherDomain": "www.apple.com",
+    "reviewed": "2026-12-29",
+    "basis": "retail",
+    "benchmark": "13-inch M5 launch ₹1,19,900"
+  },
+  {
+    "id": "scooter",
+    "url": "https://www.bikewale.com/honda-bikes/activa/",
+    "publisherDomain": "www.bikewale.com",
+    "reviewed": "2026-12-29",
+    "basis": "listing",
+    "benchmark": "Activa entry ex-showroom ₹67,844"
+  },
+  {
+    "id": "hatchback-car",
+    "url": "https://www.marutisuzuki.com/arena/swift/price",
+    "publisherDomain": "www.marutisuzuki.com",
+    "reviewed": "2026-12-29",
+    "basis": "retail",
+    "benchmark": "Bengaluru Swift variant range ₹7.574–8.864 lakh"
+  },
+  {
+    "id": "designer-handbag",
+    "url": "https://in.louisvuitton.com/eng-in/products/speedy-bandouliere-40-monogram-nvprod5320025v/M46982",
+    "publisherDomain": "in.louisvuitton.com",
+    "reviewed": "2026-12-29",
+    "basis": "retail",
+    "benchmark": "LV Speedy Bandoulière 40 ₹2.12 lakh"
+  },
+  {
+    "id": "rolex-watch",
+    "url": "https://www.rolex.com/en-in/watches/datejust/m126200-0002",
+    "publisherDomain": "www.rolex.com",
+    "reviewed": "2026-12-29",
+    "basis": "retail",
+    "benchmark": "Datejust 36 reference 126200 ₹7.93 lakh"
+  },
+  {
+    "id": "diamond-necklace",
+    "url": "https://www.tanishq.co.in/product/elegant-tiers-diamond-necklace-50dff1nalaa02.html",
+    "publisherDomain": "www.tanishq.co.in",
+    "reviewed": "2026-12-29",
+    "basis": "retail",
+    "benchmark": "Tanishq Elegant Tiers SKU 50DFF1NALAA02 ₹91,248"
+  },
+  {
+    "id": "harley-davidson",
+    "url": "https://www.bikewale.com/news/harley-davidson-x440-prices-hiked-in-india/",
+    "publisherDomain": "www.bikewale.com",
+    "reviewed": "2026-12-29",
+    "basis": "listing",
+    "benchmark": "X440 reported starting price ₹2.60 lakh"
+  },
+  {
+    "id": "mercedes-benz-s-class",
+    "url": "https://www.carwale.com/mercedes-benz-cars/s-class/",
+    "publisherDomain": "www.carwale.com",
+    "reviewed": "2026-12-29",
+    "basis": "listing",
+    "benchmark": "S450 entry ₹2.20 crore"
+  },
+  {
+    "id": "porsche-911",
+    "url": "https://www.carwale.com/news/porsche-911-carrera-range-launched-starts-at-rs-199-crore/",
+    "publisherDomain": "www.carwale.com",
+    "reviewed": "2026-12-29",
+    "basis": "listing",
+    "benchmark": "Carrera launch ₹1.99 crore"
+  },
+  {
+    "id": "lamborghini-revuelto",
+    "url": "https://www.carwale.com/news/lamborghini-revuelto-launched-in-india-at-rs-890-crore/",
+    "publisherDomain": "www.carwale.com",
+    "reviewed": "2026-12-29",
+    "basis": "listing",
+    "benchmark": "Revuelto launch ₹8.89 crore"
+  },
+  {
+    "id": "rolls-royce-phantom",
+    "url": "https://www.carwale.com/rolls-royce-cars/phantom/",
+    "publisherDomain": "www.carwale.com",
+    "reviewed": "2026-12-29",
+    "basis": "estimate",
+    "benchmark": "Phantom reported on-road example ₹11 crore"
+  },
+  {
+    "id": "luxury-motorhome",
+    "url": "https://procamper.in/frequently-asked-questions",
+    "publisherDomain": "procamper.in",
+    "reviewed": "2026-12-29",
+    "basis": "estimate",
+    "benchmark": "Equipped luxury conversion ₹25–50 lakh or more"
+  },
+  {
+    "id": "helicopter",
+    "url": "https://www.avbuyer.com/aircraft/helicopter/piston/robinson/r44-raven-ii?currency=INR",
+    "publisherDomain": "www.avbuyer.com",
+    "reviewed": "2026-12-29",
+    "basis": "listing",
+    "benchmark": "Robinson R44 Raven II listing ₹3.72 crore before import"
+  },
+  {
+    "id": "luxury-speedboat",
+    "url": "https://www.indiamart.com/proddetail/15m-catamaran-frp-speed-boat-24039434355.html",
+    "publisherDomain": "www.indiamart.com",
+    "reviewed": "2026-12-29",
+    "basis": "listing",
+    "benchmark": "15 m FRP powered catamaran ₹1.50 crore"
+  },
+  {
+    "id": "private-jet",
+    "url": "https://flycastles.in/cost-to-own-private-jet-india",
+    "publisherDomain": "flycastles.in",
+    "reviewed": "2026-12-29",
+    "basis": "estimate",
+    "benchmark": "New Citation Latitude ₹205 crore before extras"
+  },
+  {
+    "id": "superyacht",
+    "url": "https://www.deccanchronicle.com/tabloid/hyderabad-chronicle/the-new-status-symbol-is-owning-a-luxe-yacht-1892677",
+    "publisherDomain": "www.deccanchronicle.com",
+    "reviewed": "2026-12-29",
+    "basis": "estimate",
+    "benchmark": "Custom luxury yacht scenario within ₹100–1,000 crore range"
+  },
+  {
+    "id": "private-island",
+    "url": "https://findislands.com/guides/private-islands-for-sale-in-india/",
+    "publisherDomain": "findislands.com",
+    "reviewed": "2026-12-29",
+    "basis": "proxy",
+    "benchmark": "Kerala 100-acre island asking price ₹200 crore, secondary listing"
+  },
+  {
+    "id": "bengaluru-studio-apartment",
+    "url": "https://www.magicbricks.com/propertyDetails/343-Sq-ft-Studio-Apartment-FOR-Sale-whitefield-in-Bangalore%26id%3D4d423836373631393031",
+    "publisherDomain": "www.magicbricks.com",
+    "reviewed": "2026-12-29",
+    "basis": "listing",
+    "benchmark": "Whitefield furnished 343 sq ft ₹35 lakh"
+  },
+  {
+    "id": "bengaluru-3bhk",
+    "url": "https://housing.com/in/buy/resale/page/21640889-3-bhk-apartment-in-whitefield-for-rs-48000000",
+    "publisherDomain": "housing.com",
+    "reviewed": "2026-12-29",
+    "basis": "listing",
+    "benchmark": "Whitefield 2,500 sq ft × ₹19,200 per sq ft"
+  },
+  {
+    "id": "goa-beach-villa",
+    "url": "https://properties.backstagexchange.com/seabreeze-infinity-villa/",
+    "publisherDomain": "properties.backstagexchange.com",
+    "reviewed": "2026-12-29",
+    "basis": "listing",
+    "benchmark": "Calangute Beach Road villa ₹2.2 crore"
+  },
+  {
+    "id": "mumbai-sea-facing-apartment",
+    "url": "https://www.magicbricks.com/news/mumbai-real-estate-us-based-firm-executive-buys-sea-facing-bandra-apartment-for-rs-262-crore-ssmb/151943.html",
+    "publisherDomain": "www.magicbricks.com",
+    "reviewed": "2026-12-29",
+    "basis": "deal",
+    "benchmark": "Bandra sea-facing apartment ₹26.2 crore"
+  },
+  {
+    "id": "luxury-penthouse",
+    "url": "https://www.tribuneindia.com/news/haryana/dlf-dahlias-penthouse-sold-for-rs-271-cr-in-gurugram/",
+    "publisherDomain": "www.tribuneindia.com",
+    "reviewed": "2026-12-29",
+    "basis": "deal",
+    "benchmark": "Gurugram DLF Dahlias penthouse ₹271 crore"
+  },
+  {
+    "id": "farmhouse",
+    "url": "https://www.magicbricks.com/farm-house-for-sale-in-chhattarpur-new-delhi-pppfs",
+    "publisherDomain": "www.magicbricks.com",
+    "reviewed": "2026-12-29",
+    "basis": "listing",
+    "benchmark": "Chhattarpur farmhouse ₹87.5 crore"
+  },
+  {
+    "id": "heritage-mansion",
+    "url": "https://www.hindustantimes.com/real-estate/real-estate-guide/mumbais-sea-facing-heritage-bungalow-leela-owned-by-the-nanavati-family-in-juhu-sold-to-notandas-realty-for-221-cr-101777015640964.html",
+    "publisherDomain": "www.hindustantimes.com",
+    "reviewed": "2026-12-29",
+    "basis": "deal",
+    "benchmark": "Juhu heritage bungalow ₹221 crore"
+  },
+  {
+    "id": "apartment-building",
+    "url": "https://www.realtycorpindia.com/property/141/en/tenantedproperty_for_sale_in_bangalore",
+    "publisherDomain": "www.realtycorpindia.com",
+    "reviewed": "2026-12-29",
+    "basis": "listing",
+    "benchmark": "Bengaluru six-flat block ₹25.5 crore"
+  },
+  {
+    "id": "commercial-office-building",
+    "url": "https://economictimes.indiatimes.com/industry/services/property-/-cstruction/ascendas-acquires-aurums-22-storey-navi-mumbai-office-tower-for-rs-707-cr/articleshow/111909156.cms",
+    "publisherDomain": "economictimes.indiatimes.com",
+    "reviewed": "2026-12-29",
+    "basis": "deal",
+    "benchmark": "Navi Mumbai Aurum office tower ₹707 crore"
+  },
+  {
+    "id": "shopping-mall",
+    "url": "https://economictimes.indiatimes.com/industry/services/property-/-cstruction/blackstone-acquires-kolkatas-south-city-mall-for-rs-3250-crore/articleshow/121906815.cms",
+    "publisherDomain": "economictimes.indiatimes.com",
+    "reviewed": "2026-12-29",
+    "basis": "deal",
+    "benchmark": "Kolkata South City Mall ₹3,250 crore"
+  },
+  {
+    "id": "five-star-hotel-property",
+    "url": "https://juniperhotels.com/wp-content/uploads/2024/11/Financial-Presentation-Q2-November-11-2024.pdf#page=21",
+    "publisherDomain": "juniperhotels.com",
+    "reviewed": "2026-12-29",
+    "basis": "deal",
+    "benchmark": "Bengaluru airport brownfield 220-room hotel asset ₹325 crore"
+  },
+  {
+    "id": "residential-township",
+    "url": "https://nbccindia.in/webEnglish/news/pdfData/webEnglish/domesticPartnerships",
+    "publisherDomain": "nbccindia.in",
+    "reviewed": "2026-12-29",
+    "basis": "project",
+    "benchmark": "Naveen Nagpur township agreement ₹2,966 crore"
+  },
+  {
+    "id": "coffee-shop",
+    "url": "https://www.iifl.com/blogs/gold-loan/how-to-start-a-coffee-shop-business-in-india-step-by-step-guide",
+    "publisherDomain": "www.iifl.com",
+    "reviewed": "2026-12-29",
+    "basis": "estimate",
+    "benchmark": "Small 300–500 sq ft café opening ₹10–25 lakh"
+  },
+  {
+    "id": "restaurant",
+    "url": "https://dinepilot.in/academy/starting-a-restaurant/cost-to-open-a-restaurant",
+    "publisherDomain": "dinepilot.in",
+    "reviewed": "2026-12-29",
+    "basis": "estimate",
+    "benchmark": "Metro restaurant opening ₹15–50 lakh"
+  },
+  {
+    "id": "supermarket",
+    "url": "https://www.bigdealsupermart.com/apply-franchise",
+    "publisherDomain": "www.bigdealsupermart.com",
+    "reviewed": "2026-12-29",
+    "basis": "estimate",
+    "benchmark": "Franchise supermarket setup floor ₹13 lakh"
+  },
+  {
+    "id": "petrol-station",
+    "url": "https://www.bajajfinservmarkets.in/business-loan/starting-an-petrol-pump-and-how-to-finance",
+    "publisherDomain": "www.bajajfinservmarkets.in",
+    "reviewed": "2026-12-29",
+    "basis": "estimate",
+    "benchmark": "Urban fuel outlet opening ₹50–100 lakh"
+  },
+  {
+    "id": "cinema-multiplex",
+    "url": "https://nsearchives.nseindia.com/corporate/PVR_19032020222627_SEIntimation19032020InvestorCall.pdf#page=7",
+    "publisherDomain": "nsearchives.nseindia.com",
+    "reviewed": "2026-12-29",
+    "basis": "estimate",
+    "benchmark": "Four screens × ₹3 crore capex per screen"
+  },
+  {
+    "id": "furniture-factory",
+    "url": "https://timesofindia.indiatimes.com/city/hyderabad/fabience-to-set-up-greenfield-furniture-plant-in-hyderabad-to-boost-exports/amp_articleshow/134838909.cms",
+    "publisherDomain": "timesofindia.indiatimes.com",
+    "reviewed": "2026-12-29",
+    "basis": "project",
+    "benchmark": "Fabience furniture facility investment ₹50 crore"
+  },
+  {
+    "id": "software-company",
+    "url": "https://timesofindia.indiatimes.com/business/india-business/pe-firm-apax-buys-3is-products-biz-for-rs-1000-crore/articleshow/80004925.cms",
+    "publisherDomain": "timesofindia.indiatimes.com",
+    "reviewed": "2026-12-29",
+    "basis": "proxy",
+    "benchmark": "3i Infotech product business acquisition ₹1,000 crore as software firm proxy"
+  },
+  {
+    "id": "food-processing-plant",
+    "url": "https://economictimes.indiatimes.com/articleshow/117530355.cms",
+    "publisherDomain": "economictimes.indiatimes.com",
+    "reviewed": "2026-12-29",
+    "basis": "project",
+    "benchmark": "Adani Wilmar integrated processing facility about ₹1,300 crore"
+  },
+  {
+    "id": "data-centre",
+    "url": "https://sbi.bank.in/documents/57189647/58231607/Sector%2BReport%2BDataCentre.pdf/f1919592-ee66-b50b-ea20-75fbb27c9bb5?download=true&t=1779885206866&version=1.0#page=13",
+    "publisherDomain": "sbi.bank.in",
+    "reviewed": "2026-12-29",
+    "basis": "estimate",
+    "benchmark": "10 MW × ₹40 crore per MW within ₹35–45 crore scale range"
+  },
+  {
+    "id": "automobile-factory",
+    "url": "https://www.marutisuzuki.com/corporate/media/press-releases/2026/july/maruti-suzukis-hansalpur-facility-attains-1-million-annual-capacity-with-the-start-of-production-at-fourth-plant",
+    "publisherDomain": "www.marutisuzuki.com",
+    "reviewed": "2026-12-29",
+    "basis": "project",
+    "benchmark": "Hansalpur Plant D investment ₹3,900 crore"
+  },
+  {
+    "id": "public-bus",
+    "url": "https://www.livemint.com/industry/india-intercity-electric-buses-11788690969695.html",
+    "publisherDomain": "www.livemint.com",
+    "reviewed": "2026-12-29",
+    "basis": "estimate",
+    "benchmark": "Electric intercity bus ₹1.6–1.8 crore"
+  },
+  {
+    "id": "public-park",
+    "url": "https://www.thehansindia.com/news/cities/visakhapatnam/visakhapatnam-modernised-ootagedda-park-opens-to-public-820766",
+    "publisherDomain": "www.thehansindia.com",
+    "reviewed": "2026-12-29",
+    "basis": "project",
+    "benchmark": "Ootagedda park improvement ₹3.45 crore"
+  },
+  {
+    "id": "government-school",
+    "url": "https://www.newindianexpress.com/states/tamil-nadu/2018/Dec/13/cm-declares-opens-school-buildings-1910693.html",
+    "publisherDomain": "www.newindianexpress.com",
+    "reviewed": "2026-12-29",
+    "basis": "project",
+    "benchmark": "Erode government school building ₹1.7 crore"
+  },
+  {
+    "id": "public-library",
+    "url": "https://tamildigitallibrary.in/assets/docs/uploads/primary_files/periodicals/TVA_PRL_0038772/TVA_PRL_0038772_Tamil_Arasu_Vol_54_2_August_2023.pdf#page=19",
+    "publisherDomain": "tamildigitallibrary.in",
+    "reviewed": "2026-12-29",
+    "basis": "project",
+    "benchmark": "Madurai Kalaignar Centenary Library ₹218.20 crore"
+  },
+  {
+    "id": "rural-healthcare-centre",
+    "url": "https://www.psuconnect.in/corporate-social-responsibility/bel-establishes-primary-health-centre-in-tamil-nadu-as-part-of-social-responsibility",
+    "publisherDomain": "www.psuconnect.in",
+    "reviewed": "2026-12-29",
+    "basis": "project",
+    "benchmark": "BEL primary health centre ₹1.77 crore"
+  },
+  {
+    "id": "water-treatment-plant",
+    "url": "https://master-jalshakti-dowr.digifootprint.gov.in/static/uploads/2024/05/997297f54ac7a907ad664389b81e5b5e.pdf#page=149",
+    "publisherDomain": "master-jalshakti-dowr.digifootprint.gov.in",
+    "reviewed": "2026-12-29",
+    "basis": "project",
+    "benchmark": "530 MLD treatment works ₹135 crore plant component only"
+  },
+  {
+    "id": "solar-power-plant",
+    "url": "https://www.pib.gov.in/newsite/PrintRelease.aspx?lang=2&reg=48&relid=177463",
+    "publisherDomain": "www.pib.gov.in",
+    "reviewed": "2026-12-29",
+    "basis": "project",
+    "benchmark": "Mirzapur 75 MW solar project ₹528 crore"
+  },
+  {
+    "id": "multispeciality-hospital",
+    "url": "https://dipr.tn.gov.in/ords/r/dipr/info-prdept103/press-release1?cs=1TaPP0WOjbqeK97OXfq1x3E1yostbcp71aZBxdXRXO82NHaA72-z87rCDZA2Aai8zxUSDKhT94LO3pNaCFPI8Cg&p33_file_id=7974&request=APPLICATION_PROCESS%3DGET_FILE#page=1",
+    "publisherDomain": "dipr.tn.gov.in",
+    "reviewed": "2026-12-29",
+    "basis": "project",
+    "benchmark": "Guindy hospital building ₹240.54 crore"
+  },
+  {
+    "id": "highway",
+    "url": "https://www.pppinindia.gov.in/docs/document/pppac/RoD%20of%20132nd%20PPPAC_Guddebellur%2003.09.2025%20%281%29.pdf#page=11",
+    "publisherDomain": "www.pppinindia.gov.in",
+    "reviewed": "2026-12-29",
+    "basis": "project",
+    "benchmark": "Karnataka four-lane corridor ₹25.45 crore per km"
+  },
+  {
+    "id": "metro-line",
+    "url": "https://indiastaging.itdp.org/wp-content/uploads/2023/04/Chennai-BRT-Feasibility-Report.pdf#page=28",
+    "publisherDomain": "indiastaging.itdp.org",
+    "reviewed": "2026-12-29",
+    "basis": "estimate",
+    "benchmark": "Elevated metro ₹150–250 crore per km"
+  },
+  {
+    "id": "cricket-stadium",
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1959868&lang=2&reg=48",
+    "publisherDomain": "www.pib.gov.in",
+    "reviewed": "2026-12-29",
+    "basis": "project",
+    "benchmark": "Varanasi stadium planned ₹450 crore"
+  },
+  {
+    "id": "regional-airport",
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1832847&lang=2&reg=48",
+    "publisherDomain": "www.pib.gov.in",
+    "reviewed": "2026-12-29",
+    "basis": "project",
+    "benchmark": "Rajkot airport ₹1,405 crore as regional connectivity benchmark"
+  }
+]

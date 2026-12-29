@@ -1,0 +1,32 @@
+[
+  {
+    "id": "everyday",
+    "name": "Everyday",
+    "color": "#56A9E0",
+    "count": 12
+  },
+  {
+    "id": "luxury",
+    "name": "Luxury",
+    "color": "#9966DD",
+    "count": 14
+  },
+  {
+    "id": "real-estate",
+    "name": "Real estate",
+    "color": "#ED8065",
+    "count": 12
+  },
+  {
+    "id": "businesses",
+    "name": "Businesses",
+    "color": "#E9AE32",
+    "count": 10
+  },
+  {
+    "id": "infrastructure",
+    "name": "Infrastructure",
+    "color": "#42B883",
+    "count": 12
+  }
+]

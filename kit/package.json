@@ -1,0 +1,14 @@
+{
+  "name": "spend-crore-helpers",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node scripts/check.mjs && node --test tests/*.test.mjs && node scripts/art.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@fontsource-variable/inter": "^6.0.1",
+    "sharp": "^0.35.6",
+    "typescript": "5.9.3"
+  }
+}

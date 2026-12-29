@@ -1,0 +1,222 @@
+[
+  {
+    "basket": {
+      "automobile-factory": 1,
+      "luxury-penthouse": 1,
+      "farmhouse": 2,
+      "shopping-mall": 1,
+      "regional-airport": 1,
+      "software-company": 1
+    },
+    "total": 100000000000
+  },
+  {
+    "basket": {
+      "automobile-factory": 1,
+      "heritage-mansion": 1,
+      "private-island": 1,
+      "residential-township": 1,
+      "food-processing-plant": 1,
+      "commercial-office-building": 2
+    },
+    "total": 100000000000
+  },
+  {
+    "basket": {
+      "shopping-mall": 1,
+      "residential-township": 1,
+      "solar-power-plant": 3,
+      "superyacht": 2,
+      "data-centre": 1,
+      "metro-line": 4
+    },
+    "total": 100000000000
+  },
+  {
+    "basket": {
+      "automobile-factory": 1,
+      "five-star-hotel-property": 1,
+      "private-jet": 3,
+      "regional-airport": 2,
+      "software-company": 1,
+      "cricket-stadium": 3
+    },
+    "total": 100000000000
+  },
+  {
+    "basket": {
+      "shopping-mall": 1,
+      "residential-township": 1,
+      "multispeciality-hospital": 3,
+      "regional-airport": 2,
+      "public-library": 1,
+      "rolls-royce-phantom": 3
+    },
+    "total": 100000000000
+  },
+  {
+    "basket": {
+      "automobile-factory": 1,
+      "shopping-mall": 1,
+      "cricket-stadium": 3,
+      "commercial-office-building": 2,
+      "furniture-factory": 1,
+      "cinema-multiplex": 3
+    },
+    "total": 100000000000
+  },
+  {
+    "basket": {
+      "shopping-mall": 1,
+      "superyacht": 1,
+      "water-treatment-plant": 4,
+      "regional-airport": 2,
+      "food-processing-plant": 1,
+      "data-centre": 4
+    },
+    "total": 100000000000
+  },
+  {
+    "basket": {
+      "automobile-factory": 1,
+      "residential-township": 1,
+      "luxury-penthouse": 3,
+      "software-company": 2,
+      "heritage-mansion": 1,
+      "mumbai-sea-facing-apartment": 4
+    },
+    "total": 100000000000
+  },
+  {
+    "basket": {
+      "automobile-factory": 1,
+      "residential-township": 1,
+      "five-star-hotel-property": 3,
+      "commercial-office-building": 2,
+      "private-jet": 1,
+      "water-treatment-plant": 4
+    },
+    "total": 100000000000
+  },
+  {
+    "basket": {
+      "automobile-factory": 1,
+      "metro-line": 1,
+      "furniture-factory": 1,
+      "residential-township": 1,
+      "food-processing-plant": 1,
+      "solar-power-plant": 3
+    },
+    "total": 100000000000
+  },
+  {
+    "basket": {
+      "shopping-mall": 1,
+      "residential-township": 1,
+      "multispeciality-hospital": 3,
+      "regional-airport": 2,
+      "private-island": 1,
+      "apartment-building": 2
+    },
+    "total": 100000000000
+  },
+  {
+    "basket": {
+      "shopping-mall": 1,
+      "food-processing-plant": 1,
+      "data-centre": 4,
+      "software-company": 2,
+      "superyacht": 1,
+      "cricket-stadium": 3
+    },
+    "total": 100000000000
+  },
+  {
+    "basket": {
+      "automobile-factory": 1,
+      "shopping-mall": 1,
+      "solar-power-plant": 3,
+      "superyacht": 2,
+      "public-library": 1,
+      "cinema-multiplex": 4
+    },
+    "total": 100000000000
+  },
+  {
+    "basket": {
+      "automobile-factory": 1,
+      "residential-township": 1,
+      "farmhouse": 3,
+      "regional-airport": 2,
+      "highway": 1,
+      "cinema-multiplex": 3
+    },
+    "total": 100000000000
+  },
+  {
+    "basket": {
+      "shopping-mall": 1,
+      "heritage-mansion": 1,
+      "private-jet": 4,
+      "regional-airport": 2,
+      "food-processing-plant": 1,
+      "data-centre": 4
+    },
+    "total": 100000000000
+  },
+  {
+    "basket": {
+      "automobile-factory": 1,
+      "residential-township": 1,
+      "five-star-hotel-property": 2,
+      "commercial-office-building": 2,
+      "luxury-penthouse": 1,
+      "metro-line": 4
+    },
+    "total": 100000000000
+  },
+  {
+    "basket": {
+      "automobile-factory": 1,
+      "luxury-penthouse": 1,
+      "public-library": 2,
+      "regional-airport": 2,
+      "software-company": 1,
+      "solar-power-plant": 3
+    },
+    "total": 100000000000
+  },
+  {
+    "basket": {
+      "automobile-factory": 1,
+      "shopping-mall": 1,
+      "rolls-royce-phantom": 2,
+      "commercial-office-building": 2,
+      "cricket-stadium": 1,
+      "multispeciality-hospital": 4
+    },
+    "total": 100000000000
+  },
+  {
+    "basket": {
+      "shopping-mall": 1,
+      "residential-township": 1,
+      "highway": 4,
+      "software-company": 2,
+      "commercial-office-building": 1,
+      "five-star-hotel-property": 3
+    },
+    "total": 100000000000
+  },
+  {
+    "basket": {
+      "automobile-factory": 1,
+      "residential-township": 1,
+      "solar-power-plant": 3,
+      "superyacht": 2,
+      "private-island": 1,
+      "farmhouse": 4
+    },
+    "total": 100000000000
+  }
+]

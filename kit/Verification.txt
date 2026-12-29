@@ -1,0 +1,24 @@
+
+> test
+> node scripts/check.mjs && node --test tests/*.test.mjs
+
+60 products, five category counts, source references, integer prices and single-item caps passed
+20 distinct exact-zero baskets verified
+✔ all exact finishes and replay (27.490055ms)
+✔ whole orders and grouped hold (2.236191ms)
+✔ mixed cell exact offsets and labels (1.326639ms)
+✔ storage and rejected saves (1.249023ms)
+✔ eight profiles and seven ratings (1.181882ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 368.131856
+
+> typecheck
+> tsc --noEmit
+
+Chromium PNG, download and reload passed

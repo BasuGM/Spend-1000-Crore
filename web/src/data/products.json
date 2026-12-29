@@ -1,0 +1,842 @@
+[
+  {
+    "id": "cutting-chai",
+    "name": "Cutting chai",
+    "category": "everyday",
+    "price": 15,
+    "maxQuantity": 1000,
+    "unit": "cup",
+    "image": "/images/products/cutting-chai.webp",
+    "description": "Amboli café cutting chai ₹15",
+    "sourceIds": [
+      "cutting-chai"
+    ],
+    "basis": "menu"
+  },
+  {
+    "id": "masala-dosa",
+    "name": "Masala dosa",
+    "category": "everyday",
+    "price": 80,
+    "maxQuantity": 500,
+    "unit": "plate",
+    "image": "/images/products/masala-dosa.webp",
+    "description": "Bengaluru Darshini masala dosa ₹80",
+    "sourceIds": [
+      "masala-dosa"
+    ],
+    "basis": "menu"
+  },
+  {
+    "id": "chicken-biryani",
+    "name": "Chicken biryani",
+    "category": "everyday",
+    "price": 270,
+    "maxQuantity": 500,
+    "unit": "meal",
+    "image": "/images/products/chicken-biryani.webp",
+    "description": "Paradise Bengaluru single chicken meal ₹269",
+    "sourceIds": [
+      "chicken-biryani"
+    ],
+    "basis": "menu"
+  },
+  {
+    "id": "monthly-groceries",
+    "name": "Monthly groceries",
+    "category": "everyday",
+    "price": 7500,
+    "maxQuantity": 120,
+    "unit": "month",
+    "image": "/images/products/monthly-groceries.webp",
+    "description": "Family staples for one month ₹6,000–8,500",
+    "sourceIds": [
+      "monthly-groceries"
+    ],
+    "basis": "estimate"
+  },
+  {
+    "id": "running-shoes",
+    "name": "Running shoes",
+    "category": "everyday",
+    "price": 1000,
+    "maxQuantity": 100,
+    "unit": "unit",
+    "image": "/images/products/running-shoes.webp",
+    "description": "Jogflow 100 ₹999",
+    "sourceIds": [
+      "running-shoes"
+    ],
+    "basis": "retail"
+  },
+  {
+    "id": "bicycle",
+    "name": "Bicycle",
+    "category": "everyday",
+    "price": 9000,
+    "maxQuantity": 100,
+    "unit": "unit",
+    "image": "/images/products/bicycle.webp",
+    "description": "Single-speed mountain bike ₹8,999",
+    "sourceIds": [
+      "bicycle"
+    ],
+    "basis": "retail"
+  },
+  {
+    "id": "smartphone",
+    "name": "Smartphone",
+    "category": "everyday",
+    "price": 100000,
+    "maxQuantity": 100,
+    "unit": "unit",
+    "image": "/images/products/smartphone.webp",
+    "description": "iPhone 17 higher-storage listing ₹99,900",
+    "sourceIds": [
+      "smartphone"
+    ],
+    "basis": "retail"
+  },
+  {
+    "id": "refrigerator",
+    "name": "Refrigerator",
+    "category": "everyday",
+    "price": 20000,
+    "maxQuantity": 50,
+    "unit": "unit",
+    "image": "/images/products/refrigerator.webp",
+    "description": "LG 185 L five-star single-door ₹20,200",
+    "sourceIds": [
+      "refrigerator"
+    ],
+    "basis": "listing"
+  },
+  {
+    "id": "smart-tv",
+    "name": "Smart TV",
+    "category": "everyday",
+    "price": 30000,
+    "maxQuantity": 50,
+    "unit": "unit",
+    "image": "/images/products/smart-tv.webp",
+    "description": "Xiaomi 43-inch Pro QLED ₹29,999",
+    "sourceIds": [
+      "smart-tv"
+    ],
+    "basis": "retail"
+  },
+  {
+    "id": "macbook-air",
+    "name": "MacBook Air",
+    "category": "everyday",
+    "price": 120000,
+    "maxQuantity": 100,
+    "unit": "unit",
+    "image": "/images/products/macbook-air.webp",
+    "description": "13-inch M5 launch ₹1,19,900",
+    "sourceIds": [
+      "macbook-air"
+    ],
+    "basis": "retail"
+  },
+  {
+    "id": "scooter",
+    "name": "Scooter",
+    "category": "everyday",
+    "price": 70000,
+    "maxQuantity": 100,
+    "unit": "unit",
+    "image": "/images/products/scooter.webp",
+    "description": "Activa entry ex-showroom ₹67,844",
+    "sourceIds": [
+      "scooter"
+    ],
+    "basis": "listing"
+  },
+  {
+    "id": "hatchback-car",
+    "name": "Hatchback car",
+    "category": "everyday",
+    "price": 800000,
+    "maxQuantity": 50,
+    "unit": "unit",
+    "image": "/images/products/hatchback-car.webp",
+    "description": "Bengaluru Swift variant range ₹7.574–8.864 lakh",
+    "sourceIds": [
+      "hatchback-car"
+    ],
+    "basis": "retail"
+  },
+  {
+    "id": "designer-handbag",
+    "name": "Designer handbag",
+    "category": "luxury",
+    "price": 210000,
+    "maxQuantity": 25,
+    "unit": "unit",
+    "image": "/images/products/designer-handbag.webp",
+    "description": "LV Speedy Bandoulière 40 ₹2.12 lakh",
+    "sourceIds": [
+      "designer-handbag"
+    ],
+    "basis": "retail"
+  },
+  {
+    "id": "rolex-watch",
+    "name": "Rolex watch",
+    "category": "luxury",
+    "price": 800000,
+    "maxQuantity": 20,
+    "unit": "unit",
+    "image": "/images/products/rolex-watch.webp",
+    "description": "Datejust 36 reference 126200 ₹7.93 lakh",
+    "sourceIds": [
+      "rolex-watch"
+    ],
+    "basis": "retail"
+  },
+  {
+    "id": "diamond-necklace",
+    "name": "Diamond necklace",
+    "category": "luxury",
+    "price": 90000,
+    "maxQuantity": 50,
+    "unit": "unit",
+    "image": "/images/products/diamond-necklace.webp",
+    "description": "Tanishq Elegant Tiers SKU 50DFF1NALAA02 ₹91,248",
+    "sourceIds": [
+      "diamond-necklace"
+    ],
+    "basis": "retail"
+  },
+  {
+    "id": "harley-davidson",
+    "name": "Harley-Davidson",
+    "category": "luxury",
+    "price": 260000,
+    "maxQuantity": 25,
+    "unit": "unit",
+    "image": "/images/products/harley-davidson.webp",
+    "description": "X440 reported starting price ₹2.60 lakh",
+    "sourceIds": [
+      "harley-davidson"
+    ],
+    "basis": "listing"
+  },
+  {
+    "id": "mercedes-benz-s-class",
+    "name": "Mercedes-Benz S-Class",
+    "category": "luxury",
+    "price": 22000000,
+    "maxQuantity": 12,
+    "unit": "unit",
+    "image": "/images/products/mercedes-benz-s-class.webp",
+    "description": "S450 entry ₹2.20 crore",
+    "sourceIds": [
+      "mercedes-benz-s-class"
+    ],
+    "basis": "listing"
+  },
+  {
+    "id": "porsche-911",
+    "name": "Porsche 911",
+    "category": "luxury",
+    "price": 20000000,
+    "maxQuantity": 20,
+    "unit": "unit",
+    "image": "/images/products/porsche-911.webp",
+    "description": "Carrera launch ₹1.99 crore",
+    "sourceIds": [
+      "porsche-911"
+    ],
+    "basis": "listing"
+  },
+  {
+    "id": "lamborghini-revuelto",
+    "name": "Lamborghini Revuelto",
+    "category": "luxury",
+    "price": 89000000,
+    "maxQuantity": 10,
+    "unit": "unit",
+    "image": "/images/products/lamborghini-revuelto.webp",
+    "description": "Revuelto launch ₹8.89 crore",
+    "sourceIds": [
+      "lamborghini-revuelto"
+    ],
+    "basis": "listing"
+  },
+  {
+    "id": "rolls-royce-phantom",
+    "name": "Rolls-Royce Phantom",
+    "category": "luxury",
+    "price": 110000000,
+    "maxQuantity": 8,
+    "unit": "unit",
+    "image": "/images/products/rolls-royce-phantom.webp",
+    "description": "Phantom reported on-road example ₹11 crore",
+    "sourceIds": [
+      "rolls-royce-phantom"
+    ],
+    "basis": "estimate"
+  },
+  {
+    "id": "luxury-motorhome",
+    "name": "Luxury motorhome",
+    "category": "luxury",
+    "price": 4000000,
+    "maxQuantity": 15,
+    "unit": "unit",
+    "image": "/images/products/luxury-motorhome.webp",
+    "description": "Equipped luxury conversion ₹25–50 lakh or more",
+    "sourceIds": [
+      "luxury-motorhome"
+    ],
+    "basis": "estimate"
+  },
+  {
+    "id": "helicopter",
+    "name": "Helicopter",
+    "category": "luxury",
+    "price": 37000000,
+    "maxQuantity": 10,
+    "unit": "unit",
+    "image": "/images/products/helicopter.webp",
+    "description": "Robinson R44 Raven II listing ₹3.72 crore before import",
+    "sourceIds": [
+      "helicopter"
+    ],
+    "basis": "listing"
+  },
+  {
+    "id": "luxury-speedboat",
+    "name": "Luxury speedboat",
+    "category": "luxury",
+    "price": 15000000,
+    "maxQuantity": 12,
+    "unit": "unit",
+    "image": "/images/products/luxury-speedboat.webp",
+    "description": "15 m FRP powered catamaran ₹1.50 crore",
+    "sourceIds": [
+      "luxury-speedboat"
+    ],
+    "basis": "listing"
+  },
+  {
+    "id": "private-jet",
+    "name": "Private jet",
+    "category": "luxury",
+    "price": 2050000000,
+    "maxQuantity": 4,
+    "unit": "unit",
+    "image": "/images/products/private-jet.webp",
+    "description": "New Citation Latitude ₹205 crore before extras",
+    "sourceIds": [
+      "private-jet"
+    ],
+    "basis": "estimate"
+  },
+  {
+    "id": "superyacht",
+    "name": "Superyacht",
+    "category": "luxury",
+    "price": 5000000000,
+    "maxQuantity": 2,
+    "unit": "unit",
+    "image": "/images/products/superyacht.webp",
+    "description": "Custom luxury yacht scenario within ₹100–1,000 crore range",
+    "sourceIds": [
+      "superyacht"
+    ],
+    "basis": "estimate"
+  },
+  {
+    "id": "private-island",
+    "name": "Private island",
+    "category": "luxury",
+    "price": 2000000000,
+    "maxQuantity": 2,
+    "unit": "unit",
+    "image": "/images/products/private-island.webp",
+    "description": "Kerala 100-acre island asking price ₹200 crore, secondary listing",
+    "sourceIds": [
+      "private-island"
+    ],
+    "basis": "proxy"
+  },
+  {
+    "id": "bengaluru-studio-apartment",
+    "name": "Bengaluru studio apartment",
+    "category": "real-estate",
+    "price": 3500000,
+    "maxQuantity": 60,
+    "unit": "unit",
+    "image": "/images/products/bengaluru-studio-apartment.webp",
+    "description": "Whitefield furnished 343 sq ft ₹35 lakh",
+    "sourceIds": [
+      "bengaluru-studio-apartment"
+    ],
+    "basis": "listing"
+  },
+  {
+    "id": "bengaluru-3bhk",
+    "name": "Bengaluru 3BHK",
+    "category": "real-estate",
+    "price": 48000000,
+    "maxQuantity": 30,
+    "unit": "unit",
+    "image": "/images/products/bengaluru-3bhk.webp",
+    "description": "Whitefield 2,500 sq ft × ₹19,200 per sq ft",
+    "sourceIds": [
+      "bengaluru-3bhk"
+    ],
+    "basis": "listing"
+  },
+  {
+    "id": "goa-beach-villa",
+    "name": "Goa beach villa",
+    "category": "real-estate",
+    "price": 22000000,
+    "maxQuantity": 20,
+    "unit": "unit",
+    "image": "/images/products/goa-beach-villa.webp",
+    "description": "Calangute Beach Road villa ₹2.2 crore",
+    "sourceIds": [
+      "goa-beach-villa"
+    ],
+    "basis": "listing"
+  },
+  {
+    "id": "mumbai-sea-facing-apartment",
+    "name": "Mumbai sea-facing apartment",
+    "category": "real-estate",
+    "price": 260000000,
+    "maxQuantity": 10,
+    "unit": "unit",
+    "image": "/images/products/mumbai-sea-facing-apartment.webp",
+    "description": "Bandra sea-facing apartment ₹26.2 crore",
+    "sourceIds": [
+      "mumbai-sea-facing-apartment"
+    ],
+    "basis": "deal"
+  },
+  {
+    "id": "luxury-penthouse",
+    "name": "Luxury penthouse",
+    "category": "real-estate",
+    "price": 2700000000,
+    "maxQuantity": 3,
+    "unit": "unit",
+    "image": "/images/products/luxury-penthouse.webp",
+    "description": "Gurugram DLF Dahlias penthouse ₹271 crore",
+    "sourceIds": [
+      "luxury-penthouse"
+    ],
+    "basis": "deal"
+  },
+  {
+    "id": "farmhouse",
+    "name": "Farmhouse",
+    "category": "real-estate",
+    "price": 875000000,
+    "maxQuantity": 4,
+    "unit": "unit",
+    "image": "/images/products/farmhouse.webp",
+    "description": "Chhattarpur farmhouse ₹87.5 crore",
+    "sourceIds": [
+      "farmhouse"
+    ],
+    "basis": "listing"
+  },
+  {
+    "id": "heritage-mansion",
+    "name": "Heritage mansion",
+    "category": "real-estate",
+    "price": 2200000000,
+    "maxQuantity": 2,
+    "unit": "unit",
+    "image": "/images/products/heritage-mansion.webp",
+    "description": "Juhu heritage bungalow ₹221 crore",
+    "sourceIds": [
+      "heritage-mansion"
+    ],
+    "basis": "deal"
+  },
+  {
+    "id": "apartment-building",
+    "name": "Apartment building",
+    "category": "real-estate",
+    "price": 255000000,
+    "maxQuantity": 12,
+    "unit": "unit",
+    "image": "/images/products/apartment-building.webp",
+    "description": "Bengaluru six-flat block ₹25.5 crore",
+    "sourceIds": [
+      "apartment-building"
+    ],
+    "basis": "listing"
+  },
+  {
+    "id": "commercial-office-building",
+    "name": "Commercial office building",
+    "category": "real-estate",
+    "price": 7070000000,
+    "maxQuantity": 2,
+    "unit": "unit",
+    "image": "/images/products/commercial-office-building.webp",
+    "description": "Navi Mumbai Aurum office tower ₹707 crore",
+    "sourceIds": [
+      "commercial-office-building"
+    ],
+    "basis": "deal"
+  },
+  {
+    "id": "shopping-mall",
+    "name": "Shopping mall",
+    "category": "real-estate",
+    "price": 32500000000,
+    "maxQuantity": 1,
+    "unit": "unit",
+    "image": "/images/products/shopping-mall.webp",
+    "description": "Kolkata South City Mall ₹3,250 crore",
+    "sourceIds": [
+      "shopping-mall"
+    ],
+    "basis": "deal"
+  },
+  {
+    "id": "five-star-hotel-property",
+    "name": "Five-star hotel property",
+    "category": "real-estate",
+    "price": 3250000000,
+    "maxQuantity": 3,
+    "unit": "unit",
+    "image": "/images/products/five-star-hotel-property.webp",
+    "description": "Bengaluru airport brownfield 220-room hotel asset ₹325 crore",
+    "sourceIds": [
+      "five-star-hotel-property"
+    ],
+    "basis": "deal"
+  },
+  {
+    "id": "residential-township",
+    "name": "Residential township",
+    "category": "real-estate",
+    "price": 29660000000,
+    "maxQuantity": 1,
+    "unit": "unit",
+    "image": "/images/products/residential-township.webp",
+    "description": "Naveen Nagpur township agreement ₹2,966 crore",
+    "sourceIds": [
+      "residential-township"
+    ],
+    "basis": "project"
+  },
+  {
+    "id": "coffee-shop",
+    "name": "Coffee shop",
+    "category": "businesses",
+    "price": 2000000,
+    "maxQuantity": 30,
+    "unit": "unit",
+    "image": "/images/products/coffee-shop.webp",
+    "description": "Small 300–500 sq ft café opening ₹10–25 lakh",
+    "sourceIds": [
+      "coffee-shop"
+    ],
+    "basis": "estimate"
+  },
+  {
+    "id": "restaurant",
+    "name": "Restaurant",
+    "category": "businesses",
+    "price": 3500000,
+    "maxQuantity": 30,
+    "unit": "unit",
+    "image": "/images/products/restaurant.webp",
+    "description": "Metro restaurant opening ₹15–50 lakh",
+    "sourceIds": [
+      "restaurant"
+    ],
+    "basis": "estimate"
+  },
+  {
+    "id": "supermarket",
+    "name": "Supermarket",
+    "category": "businesses",
+    "price": 1300000,
+    "maxQuantity": 40,
+    "unit": "unit",
+    "image": "/images/products/supermarket.webp",
+    "description": "Franchise supermarket setup floor ₹13 lakh",
+    "sourceIds": [
+      "supermarket"
+    ],
+    "basis": "estimate"
+  },
+  {
+    "id": "petrol-station",
+    "name": "Petrol station",
+    "category": "businesses",
+    "price": 7500000,
+    "maxQuantity": 25,
+    "unit": "unit",
+    "image": "/images/products/petrol-station.webp",
+    "description": "Urban fuel outlet opening ₹50–100 lakh",
+    "sourceIds": [
+      "petrol-station"
+    ],
+    "basis": "estimate"
+  },
+  {
+    "id": "cinema-multiplex",
+    "name": "Cinema multiplex",
+    "category": "businesses",
+    "price": 120000000,
+    "maxQuantity": 10,
+    "unit": "unit",
+    "image": "/images/products/cinema-multiplex.webp",
+    "description": "Four screens × ₹3 crore capex per screen",
+    "sourceIds": [
+      "cinema-multiplex"
+    ],
+    "basis": "estimate"
+  },
+  {
+    "id": "furniture-factory",
+    "name": "Furniture factory",
+    "category": "businesses",
+    "price": 500000000,
+    "maxQuantity": 6,
+    "unit": "unit",
+    "image": "/images/products/furniture-factory.webp",
+    "description": "Fabience furniture facility investment ₹50 crore",
+    "sourceIds": [
+      "furniture-factory"
+    ],
+    "basis": "project"
+  },
+  {
+    "id": "software-company",
+    "name": "Software company",
+    "category": "businesses",
+    "price": 10000000000,
+    "maxQuantity": 2,
+    "unit": "unit",
+    "image": "/images/products/software-company.webp",
+    "description": "3i Infotech product business acquisition ₹1,000 crore as software firm proxy",
+    "sourceIds": [
+      "software-company"
+    ],
+    "basis": "proxy"
+  },
+  {
+    "id": "food-processing-plant",
+    "name": "Food processing plant",
+    "category": "businesses",
+    "price": 13000000000,
+    "maxQuantity": 1,
+    "unit": "unit",
+    "image": "/images/products/food-processing-plant.webp",
+    "description": "Adani Wilmar integrated processing facility about ₹1,300 crore",
+    "sourceIds": [
+      "food-processing-plant"
+    ],
+    "basis": "project"
+  },
+  {
+    "id": "data-centre",
+    "name": "Data centre",
+    "category": "businesses",
+    "price": 4000000000,
+    "maxQuantity": 4,
+    "unit": "unit",
+    "image": "/images/products/data-centre.webp",
+    "description": "10 MW × ₹40 crore per MW within ₹35–45 crore scale range",
+    "sourceIds": [
+      "data-centre"
+    ],
+    "basis": "estimate"
+  },
+  {
+    "id": "automobile-factory",
+    "name": "Automobile factory",
+    "category": "businesses",
+    "price": 39000000000,
+    "maxQuantity": 1,
+    "unit": "unit",
+    "image": "/images/products/automobile-factory.webp",
+    "description": "Hansalpur Plant D investment ₹3,900 crore",
+    "sourceIds": [
+      "automobile-factory"
+    ],
+    "basis": "project"
+  },
+  {
+    "id": "public-bus",
+    "name": "Public bus",
+    "category": "infrastructure",
+    "price": 17000000,
+    "maxQuantity": 100,
+    "unit": "unit",
+    "image": "/images/products/public-bus.webp",
+    "description": "Electric intercity bus ₹1.6–1.8 crore",
+    "sourceIds": [
+      "public-bus"
+    ],
+    "basis": "estimate"
+  },
+  {
+    "id": "public-park",
+    "name": "Public park",
+    "category": "infrastructure",
+    "price": 34500000,
+    "maxQuantity": 30,
+    "unit": "unit",
+    "image": "/images/products/public-park.webp",
+    "description": "Ootagedda park improvement ₹3.45 crore",
+    "sourceIds": [
+      "public-park"
+    ],
+    "basis": "project"
+  },
+  {
+    "id": "government-school",
+    "name": "Government school",
+    "category": "infrastructure",
+    "price": 17000000,
+    "maxQuantity": 60,
+    "unit": "unit",
+    "image": "/images/products/government-school.webp",
+    "description": "Erode government school building ₹1.7 crore",
+    "sourceIds": [
+      "government-school"
+    ],
+    "basis": "project"
+  },
+  {
+    "id": "public-library",
+    "name": "Public library",
+    "category": "infrastructure",
+    "price": 2180000000,
+    "maxQuantity": 3,
+    "unit": "unit",
+    "image": "/images/products/public-library.webp",
+    "description": "Madurai Kalaignar Centenary Library ₹218.20 crore",
+    "sourceIds": [
+      "public-library"
+    ],
+    "basis": "project"
+  },
+  {
+    "id": "rural-healthcare-centre",
+    "name": "Rural healthcare centre",
+    "category": "infrastructure",
+    "price": 17700000,
+    "maxQuantity": 50,
+    "unit": "unit",
+    "image": "/images/products/rural-healthcare-centre.webp",
+    "description": "BEL primary health centre ₹1.77 crore",
+    "sourceIds": [
+      "rural-healthcare-centre"
+    ],
+    "basis": "project"
+  },
+  {
+    "id": "water-treatment-plant",
+    "name": "Water treatment plant",
+    "category": "infrastructure",
+    "price": 1350000000,
+    "maxQuantity": 6,
+    "unit": "unit",
+    "image": "/images/products/water-treatment-plant.webp",
+    "description": "530 MLD treatment works ₹135 crore plant component only",
+    "sourceIds": [
+      "water-treatment-plant"
+    ],
+    "basis": "project"
+  },
+  {
+    "id": "solar-power-plant",
+    "name": "Solar power plant",
+    "category": "infrastructure",
+    "price": 5280000000,
+    "maxQuantity": 3,
+    "unit": "unit",
+    "image": "/images/products/solar-power-plant.webp",
+    "description": "Mirzapur 75 MW solar project ₹528 crore",
+    "sourceIds": [
+      "solar-power-plant"
+    ],
+    "basis": "project"
+  },
+  {
+    "id": "multispeciality-hospital",
+    "name": "Multispeciality hospital",
+    "category": "infrastructure",
+    "price": 2410000000,
+    "maxQuantity": 6,
+    "unit": "unit",
+    "image": "/images/products/multispeciality-hospital.webp",
+    "description": "Guindy hospital building ₹240.54 crore",
+    "sourceIds": [
+      "multispeciality-hospital"
+    ],
+    "basis": "project"
+  },
+  {
+    "id": "highway",
+    "name": "Highway",
+    "category": "infrastructure",
+    "price": 255000000,
+    "maxQuantity": 40,
+    "unit": "km",
+    "image": "/images/products/highway.webp",
+    "description": "Karnataka four-lane corridor ₹25.45 crore per km",
+    "sourceIds": [
+      "highway"
+    ],
+    "basis": "project"
+  },
+  {
+    "id": "metro-line",
+    "name": "Metro line",
+    "category": "infrastructure",
+    "price": 2000000000,
+    "maxQuantity": 12,
+    "unit": "km",
+    "image": "/images/products/metro-line.webp",
+    "description": "Elevated metro ₹150–250 crore per km",
+    "sourceIds": [
+      "metro-line"
+    ],
+    "basis": "estimate"
+  },
+  {
+    "id": "cricket-stadium",
+    "name": "Cricket stadium",
+    "category": "infrastructure",
+    "price": 4500000000,
+    "maxQuantity": 3,
+    "unit": "unit",
+    "image": "/images/products/cricket-stadium.webp",
+    "description": "Varanasi stadium planned ₹450 crore",
+    "sourceIds": [
+      "cricket-stadium"
+    ],
+    "basis": "project"
+  },
+  {
+    "id": "regional-airport",
+    "name": "Regional airport",
+    "category": "infrastructure",
+    "price": 14050000000,
+    "maxQuantity": 2,
+    "unit": "unit",
+    "image": "/images/products/regional-airport.webp",
+    "description": "Rajkot airport ₹1,405 crore as regional connectivity benchmark",
+    "sourceIds": [
+      "regional-airport"
+    ],
+    "basis": "project"
+  }
+]

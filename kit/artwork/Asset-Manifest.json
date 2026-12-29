@@ -1,0 +1,742 @@
+[
+  {
+    "id": "cutting-chai",
+    "kind": "products",
+    "name": "Cutting chai",
+    "path": "/images/products/cutting-chai.webp",
+    "alt": "Cutting chai",
+    "width": 800,
+    "height": 600,
+    "source": "products/cutting-chai.png"
+  },
+  {
+    "id": "masala-dosa",
+    "kind": "products",
+    "name": "Masala dosa",
+    "path": "/images/products/masala-dosa.webp",
+    "alt": "Masala dosa",
+    "width": 800,
+    "height": 600,
+    "source": "products/masala-dosa.png"
+  },
+  {
+    "id": "chicken-biryani",
+    "kind": "products",
+    "name": "Chicken biryani",
+    "path": "/images/products/chicken-biryani.webp",
+    "alt": "Chicken biryani",
+    "width": 800,
+    "height": 600,
+    "source": "products/chicken-biryani.png"
+  },
+  {
+    "id": "monthly-groceries",
+    "kind": "products",
+    "name": "Monthly groceries",
+    "path": "/images/products/monthly-groceries.webp",
+    "alt": "Monthly groceries",
+    "width": 800,
+    "height": 600,
+    "source": "products/monthly-groceries.png"
+  },
+  {
+    "id": "running-shoes",
+    "kind": "products",
+    "name": "Running shoes",
+    "path": "/images/products/running-shoes.webp",
+    "alt": "Running shoes",
+    "width": 800,
+    "height": 600,
+    "source": "products/running-shoes.png"
+  },
+  {
+    "id": "bicycle",
+    "kind": "products",
+    "name": "Bicycle",
+    "path": "/images/products/bicycle.webp",
+    "alt": "Bicycle",
+    "width": 800,
+    "height": 600,
+    "source": "products/bicycle.png"
+  },
+  {
+    "id": "smartphone",
+    "kind": "products",
+    "name": "Smartphone",
+    "path": "/images/products/smartphone.webp",
+    "alt": "Smartphone",
+    "width": 800,
+    "height": 600,
+    "source": "products/smartphone.png"
+  },
+  {
+    "id": "refrigerator",
+    "kind": "products",
+    "name": "Refrigerator",
+    "path": "/images/products/refrigerator.webp",
+    "alt": "Refrigerator",
+    "width": 800,
+    "height": 600,
+    "source": "products/refrigerator.png"
+  },
+  {
+    "id": "smart-tv",
+    "kind": "products",
+    "name": "Smart TV",
+    "path": "/images/products/smart-tv.webp",
+    "alt": "Smart TV",
+    "width": 800,
+    "height": 600,
+    "source": "products/smart-tv.png"
+  },
+  {
+    "id": "macbook-air",
+    "kind": "products",
+    "name": "MacBook Air",
+    "path": "/images/products/macbook-air.webp",
+    "alt": "MacBook Air",
+    "width": 800,
+    "height": 600,
+    "source": "products/macbook-air.png"
+  },
+  {
+    "id": "scooter",
+    "kind": "products",
+    "name": "Scooter",
+    "path": "/images/products/scooter.webp",
+    "alt": "Scooter",
+    "width": 800,
+    "height": 600,
+    "source": "products/scooter.png"
+  },
+  {
+    "id": "hatchback-car",
+    "kind": "products",
+    "name": "Hatchback car",
+    "path": "/images/products/hatchback-car.webp",
+    "alt": "Hatchback car",
+    "width": 800,
+    "height": 600,
+    "source": "products/hatchback-car.png"
+  },
+  {
+    "id": "designer-handbag",
+    "kind": "products",
+    "name": "Designer handbag",
+    "path": "/images/products/designer-handbag.webp",
+    "alt": "Designer handbag",
+    "width": 800,
+    "height": 600,
+    "source": "products/designer-handbag.png"
+  },
+  {
+    "id": "rolex-watch",
+    "kind": "products",
+    "name": "Rolex watch",
+    "path": "/images/products/rolex-watch.webp",
+    "alt": "Rolex watch",
+    "width": 800,
+    "height": 600,
+    "source": "products/rolex-watch.png"
+  },
+  {
+    "id": "diamond-necklace",
+    "kind": "products",
+    "name": "Diamond necklace",
+    "path": "/images/products/diamond-necklace.webp",
+    "alt": "Diamond necklace",
+    "width": 800,
+    "height": 600,
+    "source": "products/diamond-necklace.png"
+  },
+  {
+    "id": "harley-davidson",
+    "kind": "products",
+    "name": "Harley-Davidson",
+    "path": "/images/products/harley-davidson.webp",
+    "alt": "Harley-Davidson",
+    "width": 800,
+    "height": 600,
+    "source": "products/harley-davidson.png"
+  },
+  {
+    "id": "mercedes-benz-s-class",
+    "kind": "products",
+    "name": "Mercedes-Benz S-Class",
+    "path": "/images/products/mercedes-benz-s-class.webp",
+    "alt": "Mercedes-Benz S-Class",
+    "width": 800,
+    "height": 600,
+    "source": "products/mercedes-benz-s-class.png"
+  },
+  {
+    "id": "porsche-911",
+    "kind": "products",
+    "name": "Porsche 911",
+    "path": "/images/products/porsche-911.webp",
+    "alt": "Porsche 911",
+    "width": 800,
+    "height": 600,
+    "source": "products/porsche-911.png"
+  },
+  {
+    "id": "lamborghini-revuelto",
+    "kind": "products",
+    "name": "Lamborghini Revuelto",
+    "path": "/images/products/lamborghini-revuelto.webp",
+    "alt": "Lamborghini Revuelto",
+    "width": 800,
+    "height": 600,
+    "source": "products/lamborghini-revuelto.png"
+  },
+  {
+    "id": "rolls-royce-phantom",
+    "kind": "products",
+    "name": "Rolls-Royce Phantom",
+    "path": "/images/products/rolls-royce-phantom.webp",
+    "alt": "Rolls-Royce Phantom",
+    "width": 800,
+    "height": 600,
+    "source": "products/rolls-royce-phantom.png"
+  },
+  {
+    "id": "luxury-motorhome",
+    "kind": "products",
+    "name": "Luxury motorhome",
+    "path": "/images/products/luxury-motorhome.webp",
+    "alt": "Luxury motorhome",
+    "width": 800,
+    "height": 600,
+    "source": "products/luxury-motorhome.png"
+  },
+  {
+    "id": "helicopter",
+    "kind": "products",
+    "name": "Helicopter",
+    "path": "/images/products/helicopter.webp",
+    "alt": "Helicopter",
+    "width": 800,
+    "height": 600,
+    "source": "products/helicopter.png"
+  },
+  {
+    "id": "luxury-speedboat",
+    "kind": "products",
+    "name": "Luxury speedboat",
+    "path": "/images/products/luxury-speedboat.webp",
+    "alt": "Luxury speedboat",
+    "width": 800,
+    "height": 600,
+    "source": "products/luxury-speedboat.png"
+  },
+  {
+    "id": "private-jet",
+    "kind": "products",
+    "name": "Private jet",
+    "path": "/images/products/private-jet.webp",
+    "alt": "Private jet",
+    "width": 800,
+    "height": 600,
+    "source": "products/private-jet.png"
+  },
+  {
+    "id": "superyacht",
+    "kind": "products",
+    "name": "Superyacht",
+    "path": "/images/products/superyacht.webp",
+    "alt": "Superyacht",
+    "width": 800,
+    "height": 600,
+    "source": "products/superyacht.png"
+  },
+  {
+    "id": "private-island",
+    "kind": "products",
+    "name": "Private island",
+    "path": "/images/products/private-island.webp",
+    "alt": "Private island",
+    "width": 800,
+    "height": 600,
+    "source": "products/private-island.png"
+  },
+  {
+    "id": "bengaluru-studio-apartment",
+    "kind": "products",
+    "name": "Bengaluru studio apartment",
+    "path": "/images/products/bengaluru-studio-apartment.webp",
+    "alt": "Bengaluru studio apartment",
+    "width": 800,
+    "height": 600,
+    "source": "products/bengaluru-studio-apartment.png"
+  },
+  {
+    "id": "bengaluru-3bhk",
+    "kind": "products",
+    "name": "Bengaluru 3BHK",
+    "path": "/images/products/bengaluru-3bhk.webp",
+    "alt": "Bengaluru 3BHK",
+    "width": 800,
+    "height": 600,
+    "source": "products/bengaluru-3bhk.png"
+  },
+  {
+    "id": "goa-beach-villa",
+    "kind": "products",
+    "name": "Goa beach villa",
+    "path": "/images/products/goa-beach-villa.webp",
+    "alt": "Goa beach villa",
+    "width": 800,
+    "height": 600,
+    "source": "products/goa-beach-villa.png"
+  },
+  {
+    "id": "mumbai-sea-facing-apartment",
+    "kind": "products",
+    "name": "Mumbai sea-facing apartment",
+    "path": "/images/products/mumbai-sea-facing-apartment.webp",
+    "alt": "Mumbai sea-facing apartment",
+    "width": 800,
+    "height": 600,
+    "source": "products/mumbai-sea-facing-apartment.png"
+  },
+  {
+    "id": "luxury-penthouse",
+    "kind": "products",
+    "name": "Luxury penthouse",
+    "path": "/images/products/luxury-penthouse.webp",
+    "alt": "Luxury penthouse",
+    "width": 800,
+    "height": 600,
+    "source": "products/luxury-penthouse.png"
+  },
+  {
+    "id": "farmhouse",
+    "kind": "products",
+    "name": "Farmhouse",
+    "path": "/images/products/farmhouse.webp",
+    "alt": "Farmhouse",
+    "width": 800,
+    "height": 600,
+    "source": "products/farmhouse.png"
+  },
+  {
+    "id": "heritage-mansion",
+    "kind": "products",
+    "name": "Heritage mansion",
+    "path": "/images/products/heritage-mansion.webp",
+    "alt": "Heritage mansion",
+    "width": 800,
+    "height": 600,
+    "source": "products/heritage-mansion.png"
+  },
+  {
+    "id": "apartment-building",
+    "kind": "products",
+    "name": "Apartment building",
+    "path": "/images/products/apartment-building.webp",
+    "alt": "Apartment building",
+    "width": 800,
+    "height": 600,
+    "source": "products/apartment-building.png"
+  },
+  {
+    "id": "commercial-office-building",
+    "kind": "products",
+    "name": "Commercial office building",
+    "path": "/images/products/commercial-office-building.webp",
+    "alt": "Commercial office building",
+    "width": 800,
+    "height": 600,
+    "source": "products/commercial-office-building.png"
+  },
+  {
+    "id": "shopping-mall",
+    "kind": "products",
+    "name": "Shopping mall",
+    "path": "/images/products/shopping-mall.webp",
+    "alt": "Shopping mall",
+    "width": 800,
+    "height": 600,
+    "source": "products/shopping-mall.png"
+  },
+  {
+    "id": "five-star-hotel-property",
+    "kind": "products",
+    "name": "Five-star hotel property",
+    "path": "/images/products/five-star-hotel-property.webp",
+    "alt": "Five-star hotel property",
+    "width": 800,
+    "height": 600,
+    "source": "products/five-star-hotel-property.png"
+  },
+  {
+    "id": "residential-township",
+    "kind": "products",
+    "name": "Residential township",
+    "path": "/images/products/residential-township.webp",
+    "alt": "Residential township",
+    "width": 800,
+    "height": 600,
+    "source": "products/residential-township.png"
+  },
+  {
+    "id": "coffee-shop",
+    "kind": "products",
+    "name": "Coffee shop",
+    "path": "/images/products/coffee-shop.webp",
+    "alt": "Coffee shop",
+    "width": 800,
+    "height": 600,
+    "source": "products/coffee-shop.png"
+  },
+  {
+    "id": "restaurant",
+    "kind": "products",
+    "name": "Restaurant",
+    "path": "/images/products/restaurant.webp",
+    "alt": "Restaurant",
+    "width": 800,
+    "height": 600,
+    "source": "products/restaurant.png"
+  },
+  {
+    "id": "supermarket",
+    "kind": "products",
+    "name": "Supermarket",
+    "path": "/images/products/supermarket.webp",
+    "alt": "Supermarket",
+    "width": 800,
+    "height": 600,
+    "source": "products/supermarket.png"
+  },
+  {
+    "id": "petrol-station",
+    "kind": "products",
+    "name": "Petrol station",
+    "path": "/images/products/petrol-station.webp",
+    "alt": "Petrol station",
+    "width": 800,
+    "height": 600,
+    "source": "products/petrol-station.png"
+  },
+  {
+    "id": "cinema-multiplex",
+    "kind": "products",
+    "name": "Cinema multiplex",
+    "path": "/images/products/cinema-multiplex.webp",
+    "alt": "Cinema multiplex",
+    "width": 800,
+    "height": 600,
+    "source": "products/cinema-multiplex.png"
+  },
+  {
+    "id": "furniture-factory",
+    "kind": "products",
+    "name": "Furniture factory",
+    "path": "/images/products/furniture-factory.webp",
+    "alt": "Furniture factory",
+    "width": 800,
+    "height": 600,
+    "source": "products/furniture-factory.png"
+  },
+  {
+    "id": "software-company",
+    "kind": "products",
+    "name": "Software company",
+    "path": "/images/products/software-company.webp",
+    "alt": "Software company",
+    "width": 800,
+    "height": 600,
+    "source": "products/software-company.png"
+  },
+  {
+    "id": "food-processing-plant",
+    "kind": "products",
+    "name": "Food processing plant",
+    "path": "/images/products/food-processing-plant.webp",
+    "alt": "Food processing plant",
+    "width": 800,
+    "height": 600,
+    "source": "products/food-processing-plant.png"
+  },
+  {
+    "id": "data-centre",
+    "kind": "products",
+    "name": "Data centre",
+    "path": "/images/products/data-centre.webp",
+    "alt": "Data centre",
+    "width": 800,
+    "height": 600,
+    "source": "products/data-centre.png"
+  },
+  {
+    "id": "automobile-factory",
+    "kind": "products",
+    "name": "Automobile factory",
+    "path": "/images/products/automobile-factory.webp",
+    "alt": "Automobile factory",
+    "width": 800,
+    "height": 600,
+    "source": "products/automobile-factory.png"
+  },
+  {
+    "id": "public-bus",
+    "kind": "products",
+    "name": "Public bus",
+    "path": "/images/products/public-bus.webp",
+    "alt": "Public bus",
+    "width": 800,
+    "height": 600,
+    "source": "products/public-bus.png"
+  },
+  {
+    "id": "public-park",
+    "kind": "products",
+    "name": "Public park",
+    "path": "/images/products/public-park.webp",
+    "alt": "Public park",
+    "width": 800,
+    "height": 600,
+    "source": "products/public-park.png"
+  },
+  {
+    "id": "government-school",
+    "kind": "products",
+    "name": "Government school",
+    "path": "/images/products/government-school.webp",
+    "alt": "Government school",
+    "width": 800,
+    "height": 600,
+    "source": "products/government-school.png"
+  },
+  {
+    "id": "public-library",
+    "kind": "products",
+    "name": "Public library",
+    "path": "/images/products/public-library.webp",
+    "alt": "Public library",
+    "width": 800,
+    "height": 600,
+    "source": "products/public-library.png"
+  },
+  {
+    "id": "rural-healthcare-centre",
+    "kind": "products",
+    "name": "Rural healthcare centre",
+    "path": "/images/products/rural-healthcare-centre.webp",
+    "alt": "Rural healthcare centre",
+    "width": 800,
+    "height": 600,
+    "source": "products/rural-healthcare-centre.png"
+  },
+  {
+    "id": "water-treatment-plant",
+    "kind": "products",
+    "name": "Water treatment plant",
+    "path": "/images/products/water-treatment-plant.webp",
+    "alt": "Water treatment plant",
+    "width": 800,
+    "height": 600,
+    "source": "products/water-treatment-plant.png"
+  },
+  {
+    "id": "solar-power-plant",
+    "kind": "products",
+    "name": "Solar power plant",
+    "path": "/images/products/solar-power-plant.webp",
+    "alt": "Solar power plant",
+    "width": 800,
+    "height": 600,
+    "source": "products/solar-power-plant.png"
+  },
+  {
+    "id": "multispeciality-hospital",
+    "kind": "products",
+    "name": "Multispeciality hospital",
+    "path": "/images/products/multispeciality-hospital.webp",
+    "alt": "Multispeciality hospital",
+    "width": 800,
+    "height": 600,
+    "source": "products/multispeciality-hospital.png"
+  },
+  {
+    "id": "highway",
+    "kind": "products",
+    "name": "Highway",
+    "path": "/images/products/highway.webp",
+    "alt": "Highway",
+    "width": 800,
+    "height": 600,
+    "source": "products/highway.png"
+  },
+  {
+    "id": "metro-line",
+    "kind": "products",
+    "name": "Metro line",
+    "path": "/images/products/metro-line.webp",
+    "alt": "Metro line",
+    "width": 800,
+    "height": 600,
+    "source": "products/metro-line.png"
+  },
+  {
+    "id": "cricket-stadium",
+    "kind": "products",
+    "name": "Cricket stadium",
+    "path": "/images/products/cricket-stadium.webp",
+    "alt": "Cricket stadium",
+    "width": 800,
+    "height": 600,
+    "source": "products/cricket-stadium.png"
+  },
+  {
+    "id": "regional-airport",
+    "kind": "products",
+    "name": "Regional airport",
+    "path": "/images/products/regional-airport.webp",
+    "alt": "Regional airport",
+    "width": 800,
+    "height": 600,
+    "source": "products/regional-airport.png"
+  },
+  {
+    "id": "everyday",
+    "kind": "categories",
+    "name": "Everyday",
+    "path": "/images/categories/everyday.webp",
+    "alt": "Park a white scooter behind an oversized tea glass and sky-blue grocery bag in a tight triangle.",
+    "width": 1200,
+    "height": 900,
+    "source": "categories/everyday.png"
+  },
+  {
+    "id": "luxury",
+    "kind": "categories",
+    "name": "Luxury",
+    "path": "/images/categories/luxury.webp",
+    "alt": "Set a jade coupe in front of a pearl yacht with a lavender watch looped over the bow.",
+    "width": 1200,
+    "height": 900,
+    "source": "categories/luxury.png"
+  },
+  {
+    "id": "real-estate",
+    "kind": "categories",
+    "name": "Real estate",
+    "path": "/images/categories/real-estate.webp",
+    "alt": "Place a coral roof villa beneath stepped apartment balconies and a single palm.",
+    "width": 1200,
+    "height": 900,
+    "source": "categories/real-estate.png"
+  },
+  {
+    "id": "businesses",
+    "kind": "categories",
+    "name": "Businesses",
+    "path": "/images/categories/businesses.webp",
+    "alt": "Nest a striped café and yellow delivery van in front of a sawtooth factory roof.",
+    "width": 1200,
+    "height": 900,
+    "source": "categories/businesses.png"
+  },
+  {
+    "id": "infrastructure",
+    "kind": "categories",
+    "name": "Infrastructure",
+    "path": "/images/categories/infrastructure.webp",
+    "alt": "Sweep a curved mint metro viaduct around an oval cricket ground with a tiny electric bus below.",
+    "width": 1200,
+    "height": 900,
+    "source": "categories/infrastructure.png"
+  },
+  {
+    "id": "people",
+    "kind": "personalities",
+    "name": "The People’s Billionaire",
+    "path": "/images/personalities/people.webp",
+    "alt": "A blue handcart overflowing with groceries, stacked steel tiffins and a kettle pouring tea into a row of glasses.",
+    "width": 1024,
+    "height": 768,
+    "source": "personalities/people.png"
+  },
+  {
+    "id": "luxury-addict",
+    "kind": "personalities",
+    "name": "The Luxury Addict",
+    "path": "/images/personalities/luxury-addict.webp",
+    "alt": "A tiny marina garage with an extravagant violet velvet car ramp leading onto a yacht.",
+    "width": 1024,
+    "height": 768,
+    "source": "personalities/luxury-addict.png"
+  },
+  {
+    "id": "mogul",
+    "kind": "personalities",
+    "name": "The Property Mogul",
+    "path": "/images/personalities/mogul.webp",
+    "alt": "Three ascending coral townhouse roofs held together by an oversized brass key ring.",
+    "width": 1024,
+    "height": 768,
+    "source": "personalities/mogul.png"
+  },
+  {
+    "id": "tycoon",
+    "kind": "personalities",
+    "name": "The Business Tycoon",
+    "path": "/images/personalities/tycoon.webp",
+    "alt": "An ochre production line passing miniature cartons from a factory to a storefront.",
+    "width": 1024,
+    "height": 768,
+    "source": "personalities/tycoon.png"
+  },
+  {
+    "id": "builder",
+    "kind": "personalities",
+    "name": "The Nation Builder",
+    "path": "/images/personalities/builder.webp",
+    "alt": "A mint bridge connects a school courtyard to a hospital across a narrow blue river.",
+    "width": 1024,
+    "height": 768,
+    "source": "personalities/builder.png"
+  },
+  {
+    "id": "collector",
+    "kind": "personalities",
+    "name": "The Collector",
+    "path": "/images/personalities/collector.webp",
+    "alt": "A five-cubby wooden display case crowded with a toy scooter, watch, villa, factory and stadium.",
+    "width": 1024,
+    "height": 768,
+    "source": "personalities/collector.png"
+  },
+  {
+    "id": "minimalist",
+    "kind": "personalities",
+    "name": "The Minimalist",
+    "path": "/images/personalities/minimalist.webp",
+    "alt": "A single gleaming silver plane on one small black velvet cushion, generous negative space.",
+    "width": 1024,
+    "height": 768,
+    "source": "personalities/minimalist.png"
+  },
+  {
+    "id": "balanced",
+    "kind": "personalities",
+    "name": "The Balanced Billionaire",
+    "path": "/images/personalities/balanced.webp",
+    "alt": "A balanced five-spoke carousel with a basket, yacht, villa, shop and metro train equally spaced.",
+    "width": 1024,
+    "height": 768,
+    "source": "personalities/balanced.png"
+  },
+  {
+    "id": "city",
+    "kind": "hero",
+    "name": "The miniature city",
+    "path": "/images/hero/city.webp",
+    "alt": "Build a compact Indian harbour city around a curving road. A coral tower anchors the back right, a teal cricket bowl balances the left. Place a scarlet hatchback and abstract unprinted currency bundles in front, a white yacht at the quay and a small business jet above the skyline. Keep a clear gap between wings and tower.",
+    "width": 1600,
+    "height": 1200,
+    "source": "hero/city.png"
+  }
+]

@@ -1,0 +1,27 @@
+
+> test
+> node scripts/check.mjs && node --test tests/*.test.mjs && node scripts/art.mjs
+
+60 products, five category counts, source references, integer prices and single-item caps passed
+20 distinct exact-zero baskets verified
+✔ all exact finishes and replay (48.656249ms)
+✔ whole orders and grouped hold (5.025507ms)
+✔ mixed cell exact offsets and labels (2.597476ms)
+✔ storage and rejected saves (1.018706ms)
+✔ eight profiles and seven ratings (2.138223ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 414.37954
+74 prompt and path mappings passed
+
+> typecheck
+> tsc --noEmit
+
+11 layout widths, both font subsets and 60 product cards passed
+Chromium PNG, download and reload passed
+74 synthetic PNG inputs converted to WebP. No final illustrations included.

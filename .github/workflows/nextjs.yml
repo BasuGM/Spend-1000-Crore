@@ -1,0 +1,82 @@
+name: Next.js CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+env:
+  NEXT_TELEMETRY_DISABLED: '1'
+
+jobs:
+  verify:
+    name: Verify ${{ matrix.target }}
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - target: origin root
+            base_path: ''
+          - target: Pages project path
+            base_path: /Spend-1000-Crore
+    env:
+      NEXT_PUBLIC_BASE_PATH: ${{ matrix.base_path }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: |
+            kit/package-lock.json
+            web/package-lock.json
+
+      - name: Install development kit dependencies
+        working-directory: kit
+        run: npm ci
+
+      - name: Verify development kit data, tests and types
+        working-directory: kit
+        run: |
+          node scripts/check.mjs
+          npm test
+          npm run typecheck
+
+      - name: Install web application dependencies
+        working-directory: web
+        run: npm ci
+
+      - name: Run TypeScript checks and unit tests
+        working-directory: web
+        run: |
+          npm run typecheck
+          npm test
+
+      - name: Cache Next.js build
+        uses: actions/cache@v5
+        with:
+          path: web/.next/cache
+          key: ${{ runner.os }}-nextjs-ci-${{ matrix.target }}-${{ hashFiles('web/package-lock.json') }}-${{ hashFiles('web/src/**', 'web/public/**', 'web/next.config.ts', 'web/tsconfig.json') }}
+          restore-keys: |
+            ${{ runner.os }}-nextjs-ci-${{ matrix.target }}-${{ hashFiles('web/package-lock.json') }}-
+
+      - name: Build static export
+        working-directory: web
+        run: npm run build
+
+      - name: Install Playwright Chromium
+        working-directory: web
+        run: npx playwright install --with-deps chromium
+
+      - name: Test static export in Chromium
+        working-directory: web
+        run: npm run test:e2e

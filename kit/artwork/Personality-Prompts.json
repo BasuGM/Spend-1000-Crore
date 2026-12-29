@@ -1,0 +1,50 @@
+[
+  {
+    "id": "people",
+    "name": "The People’s Billionaire",
+    "path": "/images/personalities/people.webp",
+    "prompt": "Create one transparent 1024 × 768 illustration for an Indian wealth game. A blue handcart overflowing with groceries, stacked steel tiffins and a kettle pouring tea into a row of glasses. Hand-modelled clay miniature, gently rounded bevels, subtle thumb texture, muted mineral colours and one vivid accent. Orthographic 3/4 view from 30 degrees above, front toward lower left. Broad upper-left softbox, short translucent contact shadow to lower right. Keep the silhouette readable at thumbnail size, centre by visual mass with at least 9% clear margin including shadow. No backdrop, lettering, labels, logos, watermark, border, extra props or flat base disc. Preserve alpha."
+  },
+  {
+    "id": "luxury-addict",
+    "name": "The Luxury Addict",
+    "path": "/images/personalities/luxury-addict.webp",
+    "prompt": "Create one transparent 1024 × 768 illustration for an Indian wealth game. A tiny marina garage with an extravagant violet velvet car ramp leading onto a yacht. Hand-modelled clay miniature, gently rounded bevels, subtle thumb texture, muted mineral colours and one vivid accent. Orthographic 3/4 view from 30 degrees above, front toward lower left. Broad upper-left softbox, short translucent contact shadow to lower right. Keep the silhouette readable at thumbnail size, centre by visual mass with at least 9% clear margin including shadow. No backdrop, lettering, labels, logos, watermark, border, extra props or flat base disc. Preserve alpha."
+  },
+  {
+    "id": "mogul",
+    "name": "The Property Mogul",
+    "path": "/images/personalities/mogul.webp",
+    "prompt": "Create one transparent 1024 × 768 illustration for an Indian wealth game. Three ascending coral townhouse roofs held together by an oversized brass key ring. Hand-modelled clay miniature, gently rounded bevels, subtle thumb texture, muted mineral colours and one vivid accent. Orthographic 3/4 view from 30 degrees above, front toward lower left. Broad upper-left softbox, short translucent contact shadow to lower right. Keep the silhouette readable at thumbnail size, centre by visual mass with at least 9% clear margin including shadow. No backdrop, lettering, labels, logos, watermark, border, extra props or flat base disc. Preserve alpha."
+  },
+  {
+    "id": "tycoon",
+    "name": "The Business Tycoon",
+    "path": "/images/personalities/tycoon.webp",
+    "prompt": "Create one transparent 1024 × 768 illustration for an Indian wealth game. An ochre production line passing miniature cartons from a factory to a storefront. Hand-modelled clay miniature, gently rounded bevels, subtle thumb texture, muted mineral colours and one vivid accent. Orthographic 3/4 view from 30 degrees above, front toward lower left. Broad upper-left softbox, short translucent contact shadow to lower right. Keep the silhouette readable at thumbnail size, centre by visual mass with at least 9% clear margin including shadow. No backdrop, lettering, labels, logos, watermark, border, extra props or flat base disc. Preserve alpha."
+  },
+  {
+    "id": "builder",
+    "name": "The Nation Builder",
+    "path": "/images/personalities/builder.webp",
+    "prompt": "Create one transparent 1024 × 768 illustration for an Indian wealth game. A mint bridge connects a school courtyard to a hospital across a narrow blue river. Hand-modelled clay miniature, gently rounded bevels, subtle thumb texture, muted mineral colours and one vivid accent. Orthographic 3/4 view from 30 degrees above, front toward lower left. Broad upper-left softbox, short translucent contact shadow to lower right. Keep the silhouette readable at thumbnail size, centre by visual mass with at least 9% clear margin including shadow. No backdrop, lettering, labels, logos, watermark, border, extra props or flat base disc. Preserve alpha."
+  },
+  {
+    "id": "collector",
+    "name": "The Collector",
+    "path": "/images/personalities/collector.webp",
+    "prompt": "Create one transparent 1024 × 768 illustration for an Indian wealth game. A five-cubby wooden display case crowded with a toy scooter, watch, villa, factory and stadium. Hand-modelled clay miniature, gently rounded bevels, subtle thumb texture, muted mineral colours and one vivid accent. Orthographic 3/4 view from 30 degrees above, front toward lower left. Broad upper-left softbox, short translucent contact shadow to lower right. Keep the silhouette readable at thumbnail size, centre by visual mass with at least 9% clear margin including shadow. No backdrop, lettering, labels, logos, watermark, border, extra props or flat base disc. Preserve alpha."
+  },
+  {
+    "id": "minimalist",
+    "name": "The Minimalist",
+    "path": "/images/personalities/minimalist.webp",
+    "prompt": "Create one transparent 1024 × 768 illustration for an Indian wealth game. A single gleaming silver plane on one small black velvet cushion, generous negative space. Hand-modelled clay miniature, gently rounded bevels, subtle thumb texture, muted mineral colours and one vivid accent. Orthographic 3/4 view from 30 degrees above, front toward lower left. Broad upper-left softbox, short translucent contact shadow to lower right. Keep the silhouette readable at thumbnail size, centre by visual mass with at least 9% clear margin including shadow. No backdrop, lettering, labels, logos, watermark, border, extra props or flat base disc. Preserve alpha."
+  },
+  {
+    "id": "balanced",
+    "name": "The Balanced Billionaire",
+    "path": "/images/personalities/balanced.webp",
+    "prompt": "Create one transparent 1024 × 768 illustration for an Indian wealth game. A balanced five-spoke carousel with a basket, yacht, villa, shop and metro train equally spaced. Hand-modelled clay miniature, gently rounded bevels, subtle thumb texture, muted mineral colours and one vivid accent. Orthographic 3/4 view from 30 degrees above, front toward lower left. Broad upper-left softbox, short translucent contact shadow to lower right. Keep the silhouette readable at thumbnail size, centre by visual mass with at least 9% clear margin including shadow. No backdrop, lettering, labels, logos, watermark, border, extra props or flat base disc. Preserve alpha."
+  }
+]

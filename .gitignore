@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+kit/node_modules/
+web/node_modules/
+
+# Next.js build & static export outputs
+web/.next/
+web/out/
+web/next-env.d.ts
+*.tsbuildinfo
+
+# Test & QA artifacts
+test-results/
+playwright-report/
+Phase-*-QA.zip
+
+# OS & editor files
+.DS_Store
+*.swp
+*.swo
